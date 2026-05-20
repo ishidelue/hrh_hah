@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宏仁醫院 — 中華電信在宅醫療監控與遠距醫療平台整合方案</title>
+<style>
+  :root {
+    --navy: #0b1d3a; --blue-dark: #1a3a5c; --blue-mid: #2c5f8a;
+    --blue-light: #4a90c4; --blue-accent: #6db3f2; --blue-pale: #d6e9f8;
+    --blue-bg: #eef5fb; --white: #fff; --gray-text: #3a4a5c;
+    --gray-light: #8a9ab0; --border: #c3d8ec;
+    --green: #2e9e6a; --green-dark: #1a6b3f; --green-pale: #e2f5ec;
+    --orange: #e67e22; --orange-pale: #fdf0e0;
+    --red: #d94f4f; --red-pale: #fce8e8;
+    --yellow-pale: #fdf5e0; --highlight: #ffc940;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; background:var(--blue-bg); color:var(--gray-text); line-height:1.75; font-size:15px; }
+
+  .page-header { background:linear-gradient(135deg,var(--navy) 0%,var(--blue-dark) 50%,var(--blue-mid) 100%); color:var(--white); padding:44px 40px 32px; text-align:center; }
+  .page-header .badge { display:inline-block; background:var(--blue-light); color:#fff; padding:4px 16px; border-radius:20px; font-size:12px; font-weight:600; letter-spacing:1px; margin-bottom:10px; }
+  .page-header h1 { font-size:24px; font-weight:700; letter-spacing:2px; margin-bottom:6px; }
+  .page-header .subtitle { font-size:14px; color:var(--blue-pale); }
+  .page-header .org { font-size:13px; color:var(--blue-accent); margin-top:10px; }
+
+  .container { max-width:980px; margin:0 auto; padding:28px 24px 60px; }
+  .section { background:var(--white); border-radius:10px; padding:26px 30px; margin-bottom:22px; border:1px solid var(--border); }
+  .section h2 { font-size:19px; color:var(--blue-dark); border-left:4px solid var(--blue-light); padding-left:14px; margin-bottom:16px; font-weight:700; }
+  .section h3 { font-size:16px; color:var(--blue-mid); margin:18px 0 10px; font-weight:600; }
+  .section h4 { font-size:14px; color:var(--navy); margin:14px 0 8px; font-weight:600; }
+  p { margin-bottom:12px; }
+
+  table { width:100%; border-collapse:collapse; margin:12px 0 18px; font-size:13px; }
+  th,td { padding:9px 13px; border:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:var(--blue-dark); color:var(--white); font-weight:600; white-space:nowrap; }
+  td { background:var(--white); }
+  tr:nth-child(even) td { background:var(--blue-bg); }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  th.num { text-align:right; }
+  .total-row td { font-weight:700; background:var(--blue-pale)!important; color:var(--navy); border-top:2px solid var(--blue-mid); }
+
+  ul.clean { list-style:none; padding:0; }
+  ul.clean li { padding:4px 0 4px 22px; position:relative; }
+  ul.clean li::before { content:"▸"; position:absolute; left:0; color:var(--blue-light); font-weight:700; }
+
+  .note-box { background:var(--blue-pale); border-left:4px solid var(--blue-accent); padding:14px 18px; border-radius:0 6px 6px 0; margin:14px 0; font-size:14px; }
+  .green-box { background:var(--green-pale); border-left:4px solid var(--green); padding:14px 18px; border-radius:0 6px 6px 0; margin:14px 0; font-size:14px; color:var(--green-dark); }
+  .warn-box { background:var(--orange-pale); border-left:4px solid var(--orange); padding:14px 18px; border-radius:0 6px 6px 0; margin:14px 0; font-size:14px; color:#6d3a0a; }
+
+  .tag { display:inline-block; padding:2px 10px; border-radius:4px; font-size:12px; font-weight:600; margin:2px 4px 2px 0; }
+  .tag.blue { background:var(--blue-pale); color:var(--blue-dark); }
+  .tag.green { background:var(--green-pale); color:var(--green-dark); }
+  .tag.orange { background:var(--orange-pale); color:#8a5a1a; }
+
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin:16px 0; }
+  .card { background:var(--blue-bg); border:1px solid var(--border); border-radius:8px; padding:18px 20px; }
+  .card .card-title { font-size:15px; font-weight:700; color:var(--blue-dark); margin-bottom:6px; }
+  .card .card-sub { font-size:12px; color:var(--gray-light); margin-bottom:8px; }
+  .card p { font-size:13px; margin-bottom:6px; }
+
+  .contact-card { background:var(--white); border:2px solid var(--blue-light); border-radius:10px; padding:20px 24px; margin:10px 0; }
+  .contact-card .label { font-size:11px; color:var(--gray-light); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+  .contact-card .value { font-size:16px; font-weight:700; color:var(--blue-dark); }
+  .contact-card .detail { font-size:13px; color:var(--gray-text); margin-top:4px; }
+
+  .case-box { background:#f8fbff; border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin:14px 0; }
+  .case-box .case-title { font-size:15px; font-weight:700; color:var(--navy); margin-bottom:6px; }
+  .case-box .case-meta { font-size:12px; color:var(--gray-light); margin-bottom:10px; }
+
+  .flow-h { display:flex; flex-wrap:wrap; align-items:stretch; gap:0; margin:16px 0; justify-content:center; }
+  .flow-h-step { background:var(--blue-dark); color:var(--white); border-radius:8px; padding:12px 16px; flex:1 1 120px; max-width:180px; text-align:center; font-size:12px; line-height:1.5; }
+  .flow-h-step .sn { display:inline-block; background:var(--highlight); color:var(--navy); font-weight:700; border-radius:50%; width:24px; height:24px; line-height:24px; font-size:12px; margin-bottom:4px; }
+  .flow-h-arrow { display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--blue-light); padding:0 4px; flex:0 0 28px; }
+
+  .footer { text-align:center; padding:22px; color:var(--gray-light); font-size:12px; border-top:1px solid var(--border); margin-top:32px; }
+
+  @media print { body { background:#fff; font-size:12px; } .section { page-break-inside:avoid; } }
+  @media (max-width:640px) { .container { padding:14px 12px 40px; } .section { padding:18px 16px; } .flow-h { flex-direction:column; align-items:center; } .flow-h-arrow { transform:rotate(90deg); padding:4px 0; } }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="badge">CHT SMART HEALTHCARE</div>
+  <h1>中華電信在宅醫療監控與遠距醫療平台</h1>
+  <div class="subtitle">SynDr. 遠距醫療視訊平台 ＋ RPM 在宅住院監測系統 — 整合方案詳述</div>
+  <div class="org">宏仁醫院急診與社區醫療部　｜　在宅急症照護試辦計畫</div>
+</div>
+
+<div class="container">
+
+<!-- ===== 壹、平台總覽 ===== -->
+<div class="section">
+  <h2>壹、平台架構總覽</h2>
+  <p>中華電信（Chunghwa Telecom, CHT）為國內智慧醫療領域之主要電信解決方案商，自主研發兩大核心平台應用於在宅急症照護場景：</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">SynDr. 遠距醫療視訊平台</div>
+      <div class="card-sub">Telemedicine — 通訊診療</div>
+      <p>為符合各級醫院與基層診所醫事流程之視訊看診平台，病人免下載 APP，透過簡訊連結即可進入專屬視訊診間。支援虛擬健保卡驗證、HIS 串接、雲端錄影存檔、診後線上付款。</p>
+    </div>
+    <div class="card">
+      <div class="card-title">RPM 在宅住院監測系統</div>
+      <div class="card-sub">Remote Patient Monitoring — 遠端生理監測</div>
+      <p>透過 AIoT 生理量測裝置，將血壓、血氧、心跳、體溫、呼吸等數據即時上傳至中華電信健康雲管理後台，供醫護人員監測判讀，異常值自動推播通知。</p>
+    </div>
+  </div>
+
+  <h3>平台整合架構圖</h3>
+  <div class="flow-h">
+    <div class="flow-h-step"><div class="sn">1</div><br>IoT 設備<br><small>病人端量測</small></div>
+    <div class="flow-h-arrow">→</div>
+    <div class="flow-h-step"><div class="sn">2</div><br>藍芽/Wi-Fi<br><small>數據傳輸</small></div>
+    <div class="flow-h-arrow">→</div>
+    <div class="flow-h-step" style="background:var(--blue-mid);"><div class="sn">3</div><br>中華電信<br>健康雲平台<br><small>RPM 管理後台</small></div>
+    <div class="flow-h-arrow">→</div>
+    <div class="flow-h-step"><div class="sn">4</div><br>醫護端 APP<br><small>監測/警示/趨勢</small></div>
+    <div class="flow-h-arrow">→</div>
+    <div class="flow-h-step"><div class="sn">5</div><br>SynDr. 視訊<br><small>通訊診療介入</small></div>
+  </div>
+</div>
+
+<!-- ===== 貳、SynDr 詳述 ===== -->
+<div class="section">
+  <h2>貳、SynDr. 遠距醫療視訊平台 — 功能詳述</h2>
+  <table>
+    <tr><th style="width:160px;">功能項目</th><th>說明</th><th style="width:120px;">在宅急症應用</th></tr>
+    <tr><td>簡訊連結看診</td><td>病人免下載 APP，系統透過簡訊傳送專屬診間連結，點擊即可進入視訊看診。降低高齡病人科技門檻。</td><td>每日通訊診療</td></tr>
+    <tr><td>多訊源視訊傳輸</td><td>支援多鏡頭切換（手機鏡頭、五官鏡、超音波影像、傷口照護機等），醫師可同步觀看多角度畫面。</td><td>傷口/聽診評估</td></tr>
+    <tr><td>虛擬健保卡驗證</td><td>與虛擬（行動）健保卡整合，支援過卡驗證，符合健保申報需求（就醫序號、案件分類 E1）。</td><td>過卡 + 費用申報</td></tr>
+    <tr><td>HIS 介接</td><td>支援 HL7 FHIR 格式資料交換，與醫院 HIS 系統串接。亦可客製化洽談與第三方 HIS 整合。</td><td>病歷同步</td></tr>
+    <tr><td>雲端即時錄影</td><td>通訊診療全程雲端錄影存檔，符合衛福部通訊診察治療辦法要求，供保險人備查。</td><td>VPN 紀錄佐證</td></tr>
+    <tr><td>電子處方箋</td><td>與 HIS 搭配支援電子處方箋，病人可至居家附近藥局領藥。</td><td>送藥/領藥銜接</td></tr>
+    <tr><td>診後線上付款</td><td>看診結束後直接線上付費，支援第三方支付。</td><td>部分負擔收取</td></tr>
+    <tr><td>資安合規</td><td>符合衛福部資訊安全規範，數據加密傳輸及雲端資料儲存。已通過資訊安全認證。</td><td>全程適用</td></tr>
+  </table>
+</div>
+
+<!-- ===== 參、RPM 詳述 ===== -->
+<div class="section">
+  <h2>參、RPM 在宅住院監測系統 — 設備與功能</h2>
+
+  <h3>3-1 支援之 IoT 監測設備</h3>
+  <table>
+    <tr><th>監測項目</th><th>設備類型</th><th>相容品牌（參考）</th><th>傳輸方式</th><th>量測模式</th></tr>
+    <tr><td>血壓/心跳</td><td>藍芽手臂/手腕血壓計</td><td>Chiline 全家寶、FORA 福爾、ROSSMAX 優盛、Omron</td><td>Bluetooth → APP → 雲端</td><td>間歇式（定時量測）</td></tr>
+    <tr><td>血氧/心跳/呼吸</td><td>指夾式血氧機</td><td>Chiline 全家寶、AULISA 安麗莎</td><td>Bluetooth → APP → 雲端</td><td>間歇式或連續式</td></tr>
+    <tr><td>體溫</td><td>額溫/耳溫槍、藍芽體溫計</td><td>FORA 福爾、ROSSMAX 優盛</td><td>藍芽傳輸或手動輸入/拍照上傳</td><td>間歇式</td></tr>
+    <tr><td>心電圖</td><td>簡易型/貼片型心電圖機</td><td>Leadtek 麗臺</td><td>Bluetooth → APP → 雲端</td><td>連續或單次</td></tr>
+    <tr><td>呼吸/心跳/睡眠</td><td>智慧感應床墊</td><td>iCue 維思感創</td><td>Wi-Fi → 管理平台</td><td>持續監測（非接觸式）</td></tr>
+    <tr><td>血糖</td><td>藍芽傳輸血糖機/CGM</td><td>FORA 福爾</td><td>Bluetooth → APP → 雲端</td><td>間歇式</td></tr>
+    <tr><td>體重</td><td>藍芽傳輸體重計</td><td>ROSSMAX 優盛</td><td>Bluetooth → APP → 雲端</td><td>間歇式</td></tr>
+    <tr><td>活動/離床</td><td>雷達波感測器、智慧床墊</td><td>iCue 維思感創</td><td>Wi-Fi → 管理平台 + LINE 通知</td><td>持續監測</td></tr>
+  </table>
+
+  <h3>3-2 RPM 管理後台功能</h3>
+  <table>
+    <tr><th>功能</th><th>說明</th></tr>
+    <tr><td>即時數據儀表板</td><td>醫護端可於管理後台（Web）或護理 APP 檢視所有收案病人之最新生理數值</td></tr>
+    <tr><td>趨勢圖表</td><td>24 小時 / 72 小時 / 7 天趨勢折線圖，輔助判斷病情惡化或改善</td></tr>
+    <tr><td>異常值警示</td><td>超出預設閾值時自動推播 LINE Notify / APP 通知至值班醫護人員</td></tr>
+    <tr><td>離床/翻身紀錄</td><td>iCue 智慧床墊提供離床通知、翻身間隔分析、夜間睡眠品質報告</td></tr>
+    <tr><td>呼吸紀錄</td><td>長時間呼吸率監測，異常時（RR > 26）即時 LINE 推播通知</td></tr>
+    <tr><td>報告匯出</td><td>可匯出病人完整監測數據報告，供病歷記載、後送交班或健保備查</td></tr>
+    <tr><td>多人管理</td><td>一個帳號綁定一個病人（中華電信模式），確保資料歸戶正確</td></tr>
+    <tr><td>離線可看</td><td>RPM 管理後台於開診及離線時皆可檢視數據（由 RPM 平台做視訊診療）</td></tr>
+  </table>
+
+  <h3>3-3 中華電信平台 vs 其他平台比較</h3>
+  <table>
+    <tr><th>比較項目</th><th>中華電信</th><th>遠傳</th><th>健康益友（寶眾）</th><th>華碩健康小站</th></tr>
+    <tr><td>視訊診療</td><td>✔ SynDr.</td><td>✔ 5G 遠距診療</td><td>✔ 寶眾 APP</td><td>✔ 護理 APP</td></tr>
+    <tr><td>病人掛號</td><td>門診時段病人主動掛號</td><td>門診時段雙向掛號</td><td>門診時段病人主動掛號</td><td>✘ 醫護單向</td></tr>
+    <tr><td>虛擬健保卡</td><td>✔ 與 HIS 搭配</td><td>✔ 與 HIS 搭配</td><td>✔ HIS 資拓</td><td>✘</td></tr>
+    <tr><td>HIS 串接</td><td>✔ 客製化洽談</td><td>✔ 自有及第三方</td><td>✔ HIS 資拓</td><td>✔ 客製化洽談</td></tr>
+    <tr><td>電子處方箋</td><td>✔ 與 HIS 搭配</td><td>✔ 自有及支援上傳</td><td>✔ HIS 資拓</td><td>✘</td></tr>
+    <tr><td>IoT 串接</td><td>✔ 一帳號一病人</td><td>✔ 一帳號一病人</td><td>✔ 一 APP 多人</td><td>✔ 一 APP 多人</td></tr>
+    <tr><td>健康存摺</td><td>✔</td><td>✘（開發中）</td><td>✘（開發中）</td><td>✘</td></tr>
+    <tr><td>民眾 APP</td><td>✔</td><td>✔</td><td>✔</td><td>✔ 異常主動通知</td></tr>
+    <tr><td>第三方支付</td><td>✔</td><td>✔</td><td>✔</td><td>✘</td></tr>
+    <tr><td>資安認證</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--gray-light);">資料來源：在宅急症照護教育訓練公版講義（呂郁芳，居護協會 V2）</p>
+</div>
+
+<!-- ===== 肆、成功案例 ===== -->
+<div class="section">
+  <h2>肆、成功案例</h2>
+
+  <div class="case-box">
+    <div class="case-title">案例一：台東都蘭診所 — 偏鄉在宅醫療 + 5G 遠距會診</div>
+    <div class="case-meta">合作單位：中華電信研究院、國家衛生研究院、台大醫院 ｜ 場域：台東縣東河鄉</div>
+    <p>都蘭診所余尚儒醫師團隊與中華電信合作 5G 遠距醫療計畫，透過攜帶式超音波設備、視訊鏡頭、行動護理車，提供偏鄉獨居長者居家訪視與床邊即時超音波（PoCUS）服務。醫療影像透過中華電信 5G 基地台即時傳送至台大醫院專科醫師進行遠距會診，會診過程全程雲端錄影存於中華電信與國衛院共同執行計畫之雲端空間。該模式成功縮短偏鄉病人與專科醫師的距離，減少不必要轉診。</p>
+    <p><strong>與 HAH 的啟示：</strong>驗證了中華電信平台在偏鄉低頻寬環境下仍能支撐即時視訊會診，宏仁醫院可參照此模式進行在宅急症照護之遠距專科會診。</p>
+  </div>
+
+  <div class="case-box">
+    <div class="case-title">案例二：彰化員榮醫院 — 照護機構 5G 遠距照護 + AR 智慧眼鏡</div>
+    <div class="case-meta">合作單位：中華電信、佐臻公司、品臻公司 ｜ 場域：彰化縣在地 3 間照護機構</div>
+    <p>中華電信攜手員榮醫療體系及佐臻、品臻公司，導入 AR 智慧眼鏡進行遠距醫療協作。機構照護人員配戴 AR 眼鏡至住民床旁，醫師端可同步看到第一人稱視角畫面，即時指導傷口處理、管路照護等處置，避免住民往返醫院的感染風險與交通負擔。</p>
+    <p><strong>與 HAH 的啟示：</strong>驗證「醫師遠端、護理師現場」的分工模式完全可行，與在宅急症照護模式 B（機構住民）高度吻合。</p>
+  </div>
+
+  <div class="case-box">
+    <div class="case-title">案例三：健康台灣智慧醫療大聯盟 — 全台基層診所通訊診療</div>
+    <div class="case-meta">合作單位：中華電信、醫師公會全聯會、玉山銀行、資拓宏宇 ｜ 2025 年 2 月成立</div>
+    <p>中華電信總經理林榮賜表示，智慧醫療已有上百個落地案例，全台上萬間西醫診所皆為潛在客戶。聯盟提供通訊診療、在宅急症照護、雲端 HIS 等整合解決方案，並攜手盛弘醫藥集團旗下翰鼎數位、凱基銀行，打造「台灣基層診所視訊診療系統（Health-online）」。</p>
+    <p><strong>與 HAH 的啟示：</strong>宏仁醫院加入此生態系可獲得技術支援、HIS 串接協助及持續平台更新。</p>
+  </div>
+
+  <div class="case-box">
+    <div class="case-title">案例四：台北榮總 — 居家血壓 AI 預測心血管風險</div>
+    <div class="case-meta">合作單位：中華電信研究院、台北榮民總醫院 ｜ 2022 年國家新創獎</div>
+    <p>中華電信健康雲系統與台北榮總合作，搭配 IoT 藍芽血壓計收集慢性病患居家血壓數據，開發「以居家血壓預測心血管疾病風險的機器學習模型」，榮獲第 19 屆國家新創獎。</p>
+    <p><strong>與 HAH 的啟示：</strong>未來在宅急症照護所蒐集之 RPM 數據，同樣可用於 AI 預警模型開發，提前偵測病情惡化。</p>
+  </div>
+
+  <div class="case-box">
+    <div class="case-title">案例五：高雄、屏東、澎湖 — 雄健康智慧社區共照</div>
+    <div class="case-meta">合作單位：中華電信、高雄市/屏東縣/澎湖縣政府 ｜ 255 個診間、120 處社區據點</div>
+    <p>中華電信以「健康共照雲平台」串連三縣市核心醫院與基層診所共 255 個診間，並於 120 處社區據點設置自助式智慧健康量測站，長者可自行量測血壓、血氧、額溫、體重等，數據自動上傳雲端供醫師查看。</p>
+    <p><strong>與 HAH 的啟示：</strong>若宏仁醫院服務範圍涵蓋社區據點，可串接既有量測站之健康數據，擴大照護個案健康管理範圍。</p>
+  </div>
+
+  <div class="case-box">
+    <div class="case-title">案例六：泰北清萊 — 跨國遠距會診（2024 年系統整合輸出獎）</div>
+    <div class="case-meta">合作單位：中華電信研究院 ｜ 場域：泰國清萊 Overbrook 醫院、邊境診所</div>
+    <p>中華電信遠距醫療平台協助泰北清萊 Overbrook 醫院及 Chiang Khong、Mae Sai 兩間邊境診所進行遠距會診，同步五官鏡、超音波、12 導程心電圖等醫療影像，榮獲 2024 年系統整合輸出獎。</p>
+    <p><strong>與 HAH 的啟示：</strong>證明平台具跨地域、跨機構協作能力，符合在宅急症照護跨團隊合作需求。</p>
+  </div>
+
+  <p style="font-size:13px;color:var(--gray-light);">案例資料來源：中華電信研究院官網（chttl.com.tw）、中華電信智慧健康成功案例（cht.com.tw）、聯合新聞網（udn.com 2025/08/31、2021/12/01）、經濟日報（money.udn.com 2025/02/24）、風傳媒（storm.mg 2020/05/25）</p>
+</div>
+
+<!-- ===== 伍、費用明細 ===== -->
+<div class="section">
+  <h2>伍、費用明細 — 平台與設備成本估算</h2>
+
+  <div class="warn-box">
+    <strong>重要說明：</strong>以下費用為根據公開資訊及市場行情之估算參考，實際價格依中華電信報價、設備商合約、採購量及租賃方案而異。建議直接聯繫中華電信企業客戶服務取得正式報價。
+  </div>
+
+  <h3>5-1 SynDr. 視訊平台費用</h3>
+  <table>
+    <tr><th>項目</th><th>計費方式</th><th class="num">估計費用（NTD）</th><th>說明</th></tr>
+    <tr><td>平台月租費</td><td>按月/按診間</td><td class="num">3,000–8,000 /月</td><td>依診間數、並行視訊數量而異。部分方案含 HIS 串接。</td></tr>
+    <tr><td>HIS 客製化串接</td><td>一次性建置</td><td class="num">50,000–150,000</td><td>依現有 HIS 廠商（資拓/醫鼎等）整合複雜度而定。</td></tr>
+    <tr><td>雲端錄影儲存</td><td>含於月租</td><td class="num">—</td><td>通常包含於平台月租費中，超出儲存量另計。</td></tr>
+    <tr><td>虛擬健保卡模組</td><td>含於月租</td><td class="num">—</td><td>須搭配 HIS 及讀卡設備。</td></tr>
+    <tr><td>教育訓練</td><td>一次性</td><td class="num">免費或含於建置</td><td>中華電信提供平台操作教育訓練。</td></tr>
+  </table>
+
+  <h3>5-2 RPM 監測設備費用</h3>
+  <table>
+    <tr><th>設備</th><th>品牌（參考）</th><th>取得方式</th><th class="num">估計單價（NTD）</th><th>備註</th></tr>
+    <tr><td>藍芽血壓計</td><td>Chiline / FORA / Omron</td><td>買斷</td><td class="num">2,500–4,500</td><td>須支援藍芽傳輸至 RPM 平台</td></tr>
+    <tr><td>指夾式血氧機</td><td>Chiline / AULISA</td><td>買斷</td><td class="num">2,000–5,000</td><td>連續式較貴（5,000+）</td></tr>
+    <tr><td>藍芽體溫計</td><td>FORA / ROSSMAX</td><td>買斷</td><td class="num">800–2,000</td><td>額溫/耳溫；部分需手動輸入</td></tr>
+    <tr><td>藍芽血糖機</td><td>FORA</td><td>買斷</td><td class="num">1,500–3,000</td><td>試紙另計（約 10–15 元/片）</td></tr>
+    <tr><td>簡易型心電圖機</td><td>Leadtek 麗臺</td><td>買斷</td><td class="num">8,000–15,000</td><td>選配，視個案需求</td></tr>
+    <tr><td>iCue 智慧床墊</td><td>iCue 維思感創</td><td>租賃</td><td class="num">2,000–4,000 /月</td><td>含呼吸/心跳/睡眠/離床監測</td></tr>
+    <tr><td>藍芽體重計</td><td>ROSSMAX</td><td>買斷</td><td class="num">1,200–2,500</td><td>選配</td></tr>
+    <tr><td>床邊生理監測器</td><td>VTRUST 威創 / NorthVision 旺北</td><td>買斷/租賃</td><td class="num">15,000–35,000</td><td>整合式多參數監測；選配</td></tr>
+  </table>
+
+  <h3>5-3 RPM 平台月費</h3>
+  <table>
+    <tr><th>項目</th><th>計費方式</th><th class="num">估計費用（NTD）</th><th>說明</th></tr>
+    <tr><td>RPM 管理後台月費</td><td>按月/按病人數</td><td class="num">200–500 /人/月</td><td>含數據儲存、異常警示推播、趨勢圖表。規模越大單價越低。</td></tr>
+    <tr><td>LINE Notify 整合</td><td>含於平台</td><td class="num">—</td><td>LINE Notify 為免費服務，整合設定含於平台。</td></tr>
+    <tr><td>設備維護/更換</td><td>依使用狀況</td><td class="num">視保固條件</td><td>多數藍芽設備保固 1 年；iCue 租賃含維護。</td></tr>
+  </table>
+
+  <h3>5-4 單一個案（7 天 UTI 為例）設備攤提成本估算</h3>
+  <table>
+    <tr><th>項目</th><th>計算方式</th><th class="num">攤提金額/案（NTD）</th></tr>
+    <tr><td>藍芽血壓計</td><td>買斷 3,500 元 ÷ 折舊 50 案</td><td class="num">70</td></tr>
+    <tr><td>指夾式血氧機</td><td>買斷 3,000 元 ÷ 折舊 50 案</td><td class="num">60</td></tr>
+    <tr><td>藍芽體溫計</td><td>買斷 1,200 元 ÷ 折舊 50 案</td><td class="num">24</td></tr>
+    <tr><td>RPM 平台月費</td><td>300 元/人/月 × 7/30 天</td><td class="num">70</td></tr>
+    <tr><td>設備消毒/包裝</td><td>每案</td><td class="num">50</td></tr>
+    <tr class="total-row"><td colspan="2">單一 UTI 個案設備攤提成本</td><td class="num">274</td></tr>
+  </table>
+
+  <div class="green-box">
+    <strong>健保收入對照：</strong>遠端生命徵象監測費（P8435C）每日 400 點 × 7 天 ＝ <strong>2,800 點</strong>。扣除設備攤提成本約 274 元，健保給付足以涵蓋 RPM 相關費用，且仍有可觀餘裕。
+  </div>
+
+  <h3>5-5 年度預算概估（假設年收案 50 案）</h3>
+  <table>
+    <tr><th>項目</th><th class="num">年度金額（NTD）</th><th>說明</th></tr>
+    <tr><td>SynDr. 平台月租 × 12</td><td class="num">60,000–96,000</td><td>假設 5,000–8,000/月</td></tr>
+    <tr><td>HIS 串接建置（首年）</td><td class="num">80,000–150,000</td><td>一次性費用</td></tr>
+    <tr><td>基礎 IoT 設備採購（3 套輪用）</td><td class="num">25,500–34,500</td><td>血壓計 + 血氧機 + 體溫計 × 3 套</td></tr>
+    <tr><td>RPM 平台費 × 50 案</td><td class="num">10,500–17,500</td><td>300–500/人/月 × 平均 7 天/案</td></tr>
+    <tr><td>iCue 智慧床墊租賃（選配）</td><td class="num">24,000–48,000</td><td>2,000–4,000/月 × 12 月</td></tr>
+    <tr><td>設備維護/耗材</td><td class="num">10,000–20,000</td><td>消毒包材、電池、故障更換</td></tr>
+    <tr class="total-row"><td>年度總估計</td><td class="num">210,000–366,000</td><td>不含 iCue：186,000–318,000</td></tr>
+  </table>
+
+  <div class="note-box">
+    <strong>健保年度 RPM 收入對照：</strong>50 案 × 平均 7.3 天 × 400 點 ＝ <strong>146,000 點</strong>。加上 SynDr. 視訊診療節省之醫師交通/時間成本，整體而言平台投資可於 1–2 年內回收。初期建置成本較高，後續營運成本將大幅降低。
+  </div>
+</div>
+
+<!-- ===== 陸、聯繫資訊 ===== -->
+<div class="section">
+  <h2>陸、中華電信聯繫資訊</h2>
+
+  <h3>6-1 企業客戶服務（智慧醫療洽詢入口）</h3>
+  <div class="card-grid">
+    <div class="contact-card">
+      <div class="label">企業客戶服務專線</div>
+      <div class="value">0800-080-365</div>
+      <div class="detail">免付費，提供企業寬頻、ICT 業務、智慧醫療等專案諮詢。可要求轉接「智慧醫療業務」窗口。</div>
+    </div>
+    <div class="contact-card">
+      <div class="label">一般客戶服務專線</div>
+      <div class="value">0800-080-123（中華市話/行動直撥 123）</div>
+      <div class="detail">24 小時免付費語音服務，涵蓋固網、行動、企業等全業務。</div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="contact-card">
+      <div class="label">企業線上洽詢</div>
+      <div class="value">eshop.cht.com.tw/Web/Enterprise/site/contact</div>
+      <div class="detail">中華電信企業服務線上留言表單，填寫需求後將有業務專員回電。建議填寫「智慧醫療 / 遠距醫療 / 在宅急症照護」等關鍵字。</div>
+    </div>
+    <div class="contact-card">
+      <div class="label">SynDr. 遠距醫療平台</div>
+      <div class="value">phr.iot.cht.com.tw</div>
+      <div class="detail">中華電信遠距醫療平台入口網站，可瀏覽平台介紹與申請流程。</div>
+    </div>
+  </div>
+
+  <h3>6-2 中華電信研究院（技術合作）</h3>
+  <div class="card-grid">
+    <div class="contact-card">
+      <div class="label">中華電信研究院 — 智慧醫療</div>
+      <div class="value">www.chttl.com.tw/rd_iot-medical.html</div>
+      <div class="detail">智慧聯網 — 智慧醫療研發頁面。涵蓋健康雲服務系統、遠距醫療與照護協作技術、救護資訊整合等研究項目。</div>
+    </div>
+    <div class="contact-card">
+      <div class="label">中華電信智慧健康成功案例</div>
+      <div class="value">www.cht.com.tw/home/campaign/smartcitycase/Smarthealth</div>
+      <div class="detail">花蓮智慧長照、雄健康社區共照、屏安福失智走失追蹤等案例。</div>
+    </div>
+  </div>
+
+  <h3>6-3 智慧醫療大聯盟相關單位</h3>
+  <table>
+    <tr><th>單位</th><th>角色</th><th>聯繫方式</th></tr>
+    <tr><td>中華民國醫師公會全國聯合會</td><td>聯盟共同發起單位、基層診所推動</td><td>www.tma.tw</td></tr>
+    <tr><td>資拓宏宇（Ares International）</td><td>HIS 系統整合、雲端 HIS 供應商</td><td>www.ares.com.tw</td></tr>
+    <tr><td>盛弘醫藥集團 / 翰鼎數位</td><td>Health-online 基層診所視訊診療系統</td><td>www.senhong.com.tw</td></tr>
+  </table>
+
+  <h3>6-4 IoT 設備供應商聯繫</h3>
+  <table>
+    <tr><th>品牌</th><th>主要產品</th><th>官方網站</th></tr>
+    <tr><td>Chiline 全家寶</td><td>血壓計、血氧機、IV PUMP</td><td>www.chiline.com.tw</td></tr>
+    <tr><td>FORA 福爾</td><td>體溫計、血壓計、血氧機、血糖機</td><td>www.fora.com.tw</td></tr>
+    <tr><td>ROSSMAX 優盛</td><td>體溫計、血壓計、血氧機、體重計</td><td>www.rossmax.com</td></tr>
+    <tr><td>iCue 維思感創</td><td>智慧感應床墊（呼吸/血氧/離床）</td><td>www.icue.com.tw</td></tr>
+    <tr><td>Leadtek 麗臺</td><td>連續心電圖、心音監測</td><td>www.leadtek.com</td></tr>
+    <tr><td>AULISA 安麗莎</td><td>血氧/心跳、體溫監測</td><td>www.aulisa.com</td></tr>
+    <tr><td>VTRUST 威創</td><td>床邊生理監測器</td><td>—</td></tr>
+    <tr><td>NorthVision 旺北</td><td>血壓、血氧、床邊監測器</td><td>—</td></tr>
+  </table>
+</div>
+
+<!-- ===== 柒、建議 ===== -->
+<div class="section">
+  <h2>柒、宏仁醫院導入建議</h2>
+  <ul class="clean">
+    <li><strong>第一步：</strong>聯繫中華電信企業客服（0800-080-365），表明需求為「在宅急症照護試辦計畫 — SynDr. + RPM 整合方案」，取得正式報價與合約草案。</li>
+    <li><strong>第二步：</strong>確認宏仁醫院現有 HIS 廠商，評估 SynDr. 串接可行性及客製化需求。</li>
+    <li><strong>第三步：</strong>採購基礎 IoT 設備（建議初期 3 套輪用：Chiline 或 FORA 血壓計 + 血氧機 + 體溫計），進行設備與 RPM 平台之配對測試。</li>
+    <li><strong>第四步：</strong>選定 1–2 位護理師作為 RPM 管理後台操作人員，接受中華電信教育訓練。</li>
+    <li><strong>第五步：</strong>於計畫申請書中載明「通訊診療計畫」使用 SynDr. 平台、遠端監測使用中華電信 RPM 系統，並附上合約證明。</li>
+    <li><strong>第六步：</strong>試收案 3–5 案後進行流程檢討，優化設備佈署、警示閾值設定及醫護回應流程。</li>
+  </ul>
+</div>
+
+<div class="footer">
+  宏仁醫院急診與社區醫療部　｜　中華電信在宅醫療監控與遠距醫療平台整合方案<br>
+  資料來源：中華電信官網（cht.com.tw）、中華電信研究院（chttl.com.tw）、在宅急症照護公版講義、聯合新聞網、經濟日報<br>
+  主治醫師：謝豪、關曉雯、李瑋恩
+</div>
+
+</div>
+</body>
+</html>

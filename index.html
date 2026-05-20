@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宏仁醫院 — 在宅急症照護試辦計畫提案總覽</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --navy: #071428;
+    --blue-deep: #0d2240;
+    --blue-dark: #163a5f;
+    --blue-mid: #2968a0;
+    --blue-brand: #3b8dd4;
+    --blue-light: #62b0f4;
+    --blue-glow: #8ccaff;
+    --blue-pale: #d4e9f7;
+    --blue-wash: #edf4fa;
+    --white: #ffffff;
+    --off-white: #f7fafe;
+    --gray-800: #2a3548;
+    --gray-600: #4d6178;
+    --gray-400: #8a9bb2;
+    --gray-200: #c8d4e0;
+    --accent-gold: #e8b63a;
+    --accent-green: #34b87a;
+    --accent-coral: #e85d5d;
+    --border: #c0d4e8;
+    --shadow: rgba(15, 40, 80, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Noto Sans TC", sans-serif;
+    background: var(--off-white);
+    color: var(--gray-800);
+    line-height: 1.7;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--blue-deep) 35%, var(--blue-dark) 65%, var(--blue-mid) 100%);
+    color: var(--white);
+    padding: 56px 40px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -60%; right: -20%; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(98,176,244,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -40%; left: -10%; width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(59,141,212,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+  .hero .kicker {
+    display: inline-block; background: rgba(255,255,255,0.12); backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 24px;
+    padding: 5px 20px; font-size: 12px; font-weight: 500; letter-spacing: 2px;
+    color: var(--blue-glow); margin-bottom: 18px;
+  }
+  .hero h1 { font-size: 32px; font-weight: 900; letter-spacing: 3px; margin-bottom: 10px; line-height: 1.3; }
+  .hero h1 span { color: var(--blue-glow); }
+  .hero .tagline { font-size: 16px; color: var(--blue-pale); font-weight: 300; margin-bottom: 6px; }
+  .hero .org-line { font-size: 13px; color: var(--gray-400); margin-top: 14px; }
+  .hero .org-line strong { color: var(--blue-light); font-weight: 500; }
+
+  /* ── Nav section ── */
+  .nav-section { max-width: 1080px; margin: -36px auto 0; padding: 0 20px; position: relative; z-index: 2; }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .nav-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 26px 24px;
+    text-decoration: none;
+    color: var(--gray-800);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .nav-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(15, 40, 80, 0.18);
+    border-color: var(--blue-brand);
+  }
+  .nav-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--blue-brand), var(--blue-light));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .nav-card:hover::before { opacity: 1; }
+
+  .nav-card .card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-card .card-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--blue-wash); color: var(--blue-brand);
+    font-size: 13px; font-weight: 700;
+  }
+  .nav-card .card-title {
+    font-size: 17px; font-weight: 700; color: var(--blue-deep);
+    margin-bottom: 6px; line-height: 1.4;
+  }
+  .nav-card .card-title-en {
+    font-size: 12px; color: var(--gray-400); font-weight: 400;
+    margin-bottom: 10px; letter-spacing: 0.5px;
+  }
+  .nav-card .card-desc {
+    font-size: 13px; color: var(--gray-600); line-height: 1.65; flex: 1;
+  }
+  .nav-card .card-tag {
+    display: inline-block; margin-top: 14px; padding: 3px 12px;
+    border-radius: 6px; font-size: 11px; font-weight: 600;
+  }
+  .tag-blue { background: var(--blue-wash); color: var(--blue-brand); }
+  .tag-green { background: #e6f7ee; color: var(--accent-green); }
+  .tag-gold { background: #fdf4e0; color: #b8860b; }
+  .tag-coral { background: #fde8e8; color: var(--accent-coral); }
+
+  /* ── Press release (inline) ── */
+  .press-section {
+    max-width: 1080px; margin: 40px auto 0; padding: 0 20px;
+  }
+  .press-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 36px 40px;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .press-box .press-kicker {
+    display: inline-block; background: var(--accent-coral); color: #fff;
+    padding: 3px 14px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    letter-spacing: 1px; margin-bottom: 16px;
+  }
+  .press-box h2 {
+    font-size: 22px; font-weight: 900; color: var(--navy);
+    margin-bottom: 6px; line-height: 1.4;
+  }
+  .press-box .press-sub {
+    font-size: 14px; color: var(--gray-400); margin-bottom: 20px;
+  }
+  .press-box h3 { font-size: 16px; color: var(--blue-dark); margin: 22px 0 8px; font-weight: 700; }
+  .press-box p { margin-bottom: 12px; font-size: 14.5px; }
+  .press-box .press-meta {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    padding: 18px 0 0; margin-top: 20px;
+    border-top: 1px solid var(--gray-200);
+    font-size: 13px; color: var(--gray-400);
+  }
+  .press-box .press-meta span { display: flex; align-items: center; gap: 4px; }
+
+  .press-quote {
+    background: var(--blue-wash); border-left: 4px solid var(--blue-brand);
+    padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 16px 0;
+    font-size: 14px; color: var(--blue-dark);
+  }
+
+  .press-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px; margin: 18px 0;
+  }
+  .press-stat {
+    background: var(--blue-wash); border-radius: 10px; padding: 14px 16px; text-align: center;
+  }
+  .press-stat .stat-num { font-size: 22px; font-weight: 900; color: var(--blue-brand); }
+  .press-stat .stat-label { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+
+  /* ── File list ── */
+  .files-section {
+    max-width: 1080px; margin: 40px auto 0; padding: 0 20px;
+  }
+  .files-box {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px 32px;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .files-box h2 {
+    font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 16px;
+    border-left: 4px solid var(--blue-brand); padding-left: 12px;
+  }
+  .file-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 0; border-bottom: 1px solid var(--gray-200);
+  }
+  .file-row:last-child { border-bottom: none; }
+  .file-row .file-icon { font-size: 22px; flex: 0 0 32px; text-align: center; }
+  .file-row .file-info { flex: 1; }
+  .file-row .file-name { font-size: 14px; font-weight: 600; color: var(--blue-deep); }
+  .file-row .file-desc { font-size: 12px; color: var(--gray-400); }
+
+  /* ── Footer ── */
+  .site-footer {
+    max-width: 1080px; margin: 48px auto 0; padding: 24px 20px;
+    text-align: center; color: var(--gray-400); font-size: 12px;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 36px 20px 32px; }
+    .hero h1 { font-size: 22px; }
+    .nav-grid { grid-template-columns: 1fr; }
+    .press-box { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="kicker">HOSPITAL-AT-HOME PROPOSAL</div>
+    <h1>全民健康保險<br><span>在宅急症照護</span>試辦計畫</h1>
+    <div class="tagline">提案總覽 — 計畫藍圖、財務試算、科技整合、緊急應變</div>
+    <div class="org-line">
+      <strong>宏仁醫院</strong>　急診與社區醫療部　｜　241新北市三重區水漾路一段158號<br>
+      主治醫師：謝豪、關曉雯、李瑋恩
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ NAV CARDS ════════════════ -->
+<div class="nav-section">
+  <div class="nav-grid">
+
+    <a class="nav-card" href="宏仁醫院_在宅急症照護計畫藍圖.html">
+      <div class="card-icon"><span class="card-num">1</span> 📋</div>
+      <div class="card-title">計畫藍圖</div>
+      <div class="card-title-en">HAH Blueprint</div>
+      <div class="card-desc">計畫總覽、三大收案模式（居家/機構/急診）、六階段照護流程、收案適應症、排除條件、教育訓練、預算來源。</div>
+      <span class="card-tag tag-blue">核心文件</span>
+    </a>
+
+    <a class="nav-card" href="宏仁醫院_在宅vs機構收支對照.html">
+      <div class="card-icon"><span class="card-num">2</span> 💰</div>
+      <div class="card-title">收支試算 — 方案 A</div>
+      <div class="card-title-en">Balance Sheet — Plan A (Existing IoT Devices)</div>
+      <div class="card-desc">院內自有設備方案。UTI / Cellulitis / Pneumonia 三疾病，在宅 vs 機構住民雙 Tab 對照，含 CHT 平台成本攤提、回饋獎勵金及排除條件。</div>
+      <span class="card-tag tag-green">方案 A — 盈餘率較高</span>
+    </a>
+
+    <a class="nav-card" href="宏仁醫院_在宅vs機構收支對照_方案B.html">
+      <div class="card-icon"><span class="card-num">3</span> 🛒</div>
+      <div class="card-title">收支試算 — 方案 B</div>
+      <div class="card-title-en">Balance Sheet — Plan B (Purchase IoT Devices)</div>
+      <div class="card-desc">含 IoT 設備採購方案。3 套設備（血壓計＋血氧機＋體溫計）以 50 案折舊攤提，每案增加 462 元成本，盈餘率下降約 1–1.5%。</div>
+      <span class="card-tag tag-gold">方案 B — 含設備採購</span>
+    </a>
+
+    <a class="nav-card" href="宏仁醫院_中華電信遠距醫療平台整合方案.html">
+      <div class="card-icon"><span class="card-num">4</span> 📡</div>
+      <div class="card-title">中華電信平台整合方案</div>
+      <div class="card-title-en">CHT SynDr. + RPM Integration</div>
+      <div class="card-desc">SynDr. 視訊平台 + RPM 監測系統功能詳述、IoT 設備清單、平台比較、6 個成功案例、費用明細、聯繫資訊與導入建議。</div>
+      <span class="card-tag tag-blue">科技整合</span>
+    </a>
+
+    <a class="nav-card" href="宏仁醫院_緊急後送綠色通道SOP.html">
+      <div class="card-icon"><span class="card-num">5</span> 🚨</div>
+      <div class="card-title">緊急後送綠色通道 SOP</div>
+      <div class="card-title-en">Rapid-Response Pathway</div>
+      <div class="card-desc">法規依據、組織架構、8 項緊急訪視適應症、7 步驟後送 SOP、ISBAR 交班模板、RPM 在後送角色、品質指標、案例。</div>
+      <span class="card-tag tag-coral">病人安全</span>
+    </a>
+
+    <a class="nav-card" href="hah_press_report.html">
+      <div class="card-icon"><span class="card-num">6</span> 📰</div>
+      <div class="card-title">新聞稿</div>
+      <div class="card-title-en">Press Release — 宏仁醫院開辦HAH，為台灣地區級醫療體系先驅</div>
+      <div class="card-desc">宏仁醫院正式啟動在宅急症照護試辦計畫之對外發布稿。含先驅定位分析、關曉雯醫師急診×老年雙專科亮點、計畫核心架構、科技導入與預期成效。</div>
+      <span class="card-tag tag-gold">公關發布（獨立頁面）</span>
+    </a>
+
+  </div>
+</div>
+
+<!-- ════════════════ PRESS RELEASE NOTE ════════════════ -->
+<div class="press-section" id="press-release">
+  <div class="press-box">
+    <div class="press-kicker">新 聞 稿</div>
+    <h2>宏仁醫院開辦HAH，為台灣地區級醫療體系先驅</h2>
+    <div class="press-sub" style="margin-bottom:12px;">完整新聞稿為獨立頁面，請點擊下方連結開啟。</div>
+    <p>
+      本新聞稿詳述宏仁醫院作為台灣地區級醫療體系中率先以急診團隊主導在宅急症照護計畫之先驅定位，特別介紹關曉雯醫師「急診醫學科 × 老年醫學科」雙專科背景如何適配 HAH 照護對象特性，以及計畫的完整架構、中華電信科技導入、安全網與預期效益。
+    </p>
+    <p style="margin-top:16px;">
+      <a href="hah_press_report.html" style="display:inline-block;background:var(--blue-deep);color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px;transition:background .2s;"
+         onmouseover="this.style.background='#14669e'" onmouseout="this.style.background='#0a3d6b'">
+        📰 開啟完整新聞稿 →
+      </a>
+    </p>
+    <p style="font-size:12px;color:var(--gray-400);margin-top:14px;">
+      檔案名稱：<code>hah_press_report.html</code>（來自「HAH Press Report」專案對話）<br>
+      請確認此檔案已放置於與本頁面相同的資料夾中。
+    </p>
+  </div>
+</div>
+
+<!-- ════════════════ FILES INDEX ════════════════ -->
+<div class="files-section">
+  <div class="files-box">
+    <h2>附件：完整文件索引</h2>
+
+    <div class="file-row">
+      <div class="file-icon">📋</div>
+      <div class="file-info">
+        <div class="file-name">宏仁醫院_在宅急症照護計畫藍圖.html</div>
+        <div class="file-desc">計畫總覽、收案三大模式、六階段照護流程、排除條件、教育訓練、預算來源</div>
+      </div>
+    </div>
+
+    <div class="file-row">
+      <div class="file-icon">💰</div>
+      <div class="file-info">
+        <div class="file-name">宏仁醫院_在宅vs機構收支對照.html</div>
+        <div class="file-desc">方案 A（自有設備）在宅 vs 機構雙 Tab 對照，含 CHT 平台成本細項與回饋獎勵金</div>
+      </div>
+    </div>
+
+    <div class="file-row">
+      <div class="file-icon">🛒</div>
+      <div class="file-info">
+        <div class="file-name">宏仁醫院_在宅vs機構收支對照_方案B.html</div>
+        <div class="file-desc">方案 B（含 IoT 設備採購）在宅 vs 機構雙 Tab 對照</div>
+      </div>
+    </div>
+
+    <div class="file-row">
+      <div class="file-icon">💹</div>
+      <div class="file-info">
+        <div class="file-name">宏仁醫院_在宅急症照護收支試算表_V2.html</div>
+        <div class="file-desc">方案 A / B 並列對照版，含 CHT 成本攤提明細表（在宅個案專用）</div>
+      </div>
+    </div>
+
+    <div class="file-row">
+      <div class="file-icon">📡</div>
+      <div class="file-info">
+        <div class="file-name">宏仁醫院_中華電信遠距醫療平台整合方案.html</div>
+        <div class="file-desc">SynDr. + RPM 雙平台功能、IoT 設備、成功案例、費用明細、聯繫資訊</div>
+      </div>
+    </div>
+
+    <div class="file-row">
+      <div class="file-icon">🚨</div>
+      <div class="file-info">
+        <div class="file-name">宏仁醫院_緊急後送綠色通道SOP.html</div>
+        <div class="file-desc">綠色通道法規依據、7 步驟後送 SOP、ISBAR 模板、品質指標、案例</div>
+      </div>
+    </div>
+
+    <div class="file-row">
+      <div class="file-icon">📰</div>
+      <div class="file-info">
+        <div class="file-name">hah_press_report.html</div>
+        <div class="file-desc">新聞稿 —「宏仁醫院開辦HAH，為台灣地區級醫療體系先驅」（來自「HAH Press Report」專案對話）</div>
+      </div>
+    </div>
+
+    <div class="file-row">
+      <div class="file-icon">📝</div>
+      <div class="file-info">
+        <div class="file-name">宏仁醫院_HAH規劃紀錄.md</div>
+        <div class="file-desc">規劃對話紀錄精簡版（Markdown）— 計畫架構、收支摘要、待辦事項</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<div class="site-footer">
+  宏仁醫院急診與社區醫療部　｜　全民健康保險在宅急症照護試辦計畫 — 提案總覽<br>
+  依據健保署 113 年 5 月 24 日健保醫字第 1130110065 號公告編製<br>
+  主治醫師：謝豪、關曉雯、李瑋恩
+</div>
+
+</body>
+</html>

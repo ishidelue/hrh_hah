@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宏仁醫院 — 在宅急症照護 緊急後送綠色通道標準作業流程</title>
+<style>
+  :root {
+    --navy: #0b1d3a;
+    --blue-dark: #1a3a5c;
+    --blue-mid: #2c5f8a;
+    --blue-light: #4a90c4;
+    --blue-accent: #6db3f2;
+    --blue-pale: #d6e9f8;
+    --blue-bg: #eef5fb;
+    --white: #ffffff;
+    --gray-text: #3a4a5c;
+    --gray-light: #8a9ab0;
+    --border: #c3d8ec;
+    --green-dark: #1a6b3f;
+    --green: #2e9e6a;
+    --green-pale: #e2f5ec;
+    --red: #c0392b;
+    --red-pale: #fce8e8;
+    --red-mid: #d94f4f;
+    --orange: #e67e22;
+    --orange-pale: #fdf0e0;
+    --yellow-pale: #fdf5e0;
+    --highlight: #ffc940;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    background: var(--blue-bg);
+    color: var(--gray-text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* ── Header ── */
+  .page-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue-dark) 50%, var(--blue-mid) 100%);
+    color: var(--white);
+    padding: 44px 40px 32px;
+    text-align: center;
+  }
+  .page-header .badge {
+    display: inline-block; background: var(--green); color: #fff;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px;
+    font-weight: 600; letter-spacing: 1px; margin-bottom: 10px;
+  }
+  .page-header h1 { font-size: 26px; font-weight: 700; letter-spacing: 2px; margin-bottom: 6px; }
+  .page-header .subtitle { font-size: 15px; color: var(--blue-pale); }
+  .page-header .org { font-size: 13px; color: var(--blue-accent); margin-top: 10px; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 28px 24px 60px; }
+
+  /* ── Sections ── */
+  .section {
+    background: var(--white); border-radius: 10px;
+    padding: 26px 30px; margin-bottom: 22px;
+    border: 1px solid var(--border);
+  }
+  .section h2 {
+    font-size: 19px; color: var(--blue-dark);
+    border-left: 4px solid var(--blue-light);
+    padding-left: 14px; margin-bottom: 16px; font-weight: 700;
+  }
+  .section h3 {
+    font-size: 16px; color: var(--blue-mid);
+    margin: 18px 0 10px; font-weight: 600;
+  }
+
+  p { margin-bottom: 12px; }
+
+  /* ── Tables ── */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th, td { padding: 10px 14px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--blue-dark); color: var(--white); font-weight: 600; white-space: nowrap; }
+  td { background: var(--white); }
+  tr:nth-child(even) td { background: var(--blue-bg); }
+
+  /* ── Lists ── */
+  ul.clean { list-style: none; padding: 0; }
+  ul.clean li { padding: 5px 0 5px 22px; position: relative; }
+  ul.clean li::before {
+    content: "▸"; position: absolute; left: 0;
+    color: var(--blue-light); font-weight: 700;
+  }
+  ol.numbered { padding-left: 22px; }
+  ol.numbered li { margin-bottom: 6px; }
+
+  /* ── Boxes ── */
+  .note-box {
+    background: var(--blue-pale); border-left: 4px solid var(--blue-accent);
+    padding: 14px 18px; border-radius: 0 6px 6px 0;
+    margin: 14px 0; font-size: 14px;
+  }
+  .alert-box {
+    background: var(--red-pale); border-left: 4px solid var(--red);
+    padding: 14px 18px; border-radius: 0 6px 6px 0;
+    margin: 14px 0; font-size: 14px; color: #5a1a1a;
+  }
+  .green-box {
+    background: var(--green-pale); border-left: 4px solid var(--green);
+    padding: 14px 18px; border-radius: 0 6px 6px 0;
+    margin: 14px 0; font-size: 14px; color: var(--green-dark);
+  }
+  .warn-box {
+    background: var(--orange-pale); border-left: 4px solid var(--orange);
+    padding: 14px 18px; border-radius: 0 6px 6px 0;
+    margin: 14px 0; font-size: 14px; color: #6d3a0a;
+  }
+
+  /* ── Flow diagram ── */
+  .flow-vertical { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 20px 0; }
+  .flow-v-step {
+    width: 100%; max-width: 680px; border-radius: 8px;
+    padding: 14px 20px; font-size: 14px; line-height: 1.6;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .flow-v-step .step-badge {
+    flex: 0 0 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px; color: #fff;
+    margin-top: 2px;
+  }
+  .flow-v-step .step-content { flex: 1; }
+  .flow-v-step .step-content strong { display: block; font-size: 15px; margin-bottom: 2px; }
+
+  .flow-v-step.blue { background: var(--blue-pale); border: 1px solid var(--border); }
+  .flow-v-step.blue .step-badge { background: var(--blue-mid); }
+
+  .flow-v-step.orange { background: var(--orange-pale); border: 1px solid #e8c89a; }
+  .flow-v-step.orange .step-badge { background: var(--orange); }
+
+  .flow-v-step.red { background: var(--red-pale); border: 1px solid #e8a0a0; }
+  .flow-v-step.red .step-badge { background: var(--red); }
+
+  .flow-v-step.green { background: var(--green-pale); border: 1px solid #a0d8b8; }
+  .flow-v-step.green .step-badge { background: var(--green); }
+
+  .flow-v-arrow {
+    font-size: 20px; color: var(--blue-mid); padding: 4px 0;
+    text-align: center; line-height: 1;
+  }
+
+  /* ── Contact card grid ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px; margin: 14px 0;
+  }
+  .contact-card {
+    background: var(--blue-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px 18px;
+  }
+  .contact-card .label {
+    font-size: 12px; color: var(--gray-light);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .contact-card .value { font-size: 15px; font-weight: 600; color: var(--blue-dark); }
+  .contact-card .detail { font-size: 13px; color: var(--gray-text); margin-top: 4px; }
+
+  /* ── Tag ── */
+  .tag {
+    display: inline-block; padding: 2px 10px; border-radius: 4px;
+    font-size: 12px; font-weight: 600; margin: 2px 4px 2px 0;
+  }
+  .tag.red { background: var(--red-pale); color: var(--red); }
+  .tag.orange { background: var(--orange-pale); color: #8a5a1a; }
+  .tag.green { background: var(--green-pale); color: var(--green-dark); }
+  .tag.blue { background: var(--blue-pale); color: var(--blue-dark); }
+
+  .footer {
+    text-align: center; padding: 22px; color: var(--gray-light); font-size: 12px;
+    border-top: 1px solid var(--border); margin-top: 32px;
+  }
+
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    .section { page-break-inside: avoid; border: 1px solid #ccc; }
+    .page-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 14px 12px 40px; }
+    .section { padding: 18px 16px; }
+    .flow-v-step { flex-direction: column; align-items: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="badge">RAPID-RESPONSE PATHWAY</div>
+  <h1>緊急後送綠色通道</h1>
+  <div class="subtitle">在宅急症照護試辦計畫 — 緊急應變與後送標準作業流程</div>
+  <div class="org">宏仁醫院急診與社區醫療部　｜　主治醫師：謝豪、關曉雯、李瑋恩</div>
+</div>
+
+<div class="container">
+
+<!-- ===== 壹、前言 ===== -->
+<div class="section">
+  <h2>壹、前言與法規依據</h2>
+  <p>在宅急症照護（Hospital-at-Home, HAH）以居家或照護機構作為急性治療場域，取代傳統住院模式。其核心風險在於：病人不在醫院內，一旦病情惡化，必須有一條確保安全、即時、無縫銜接的「綠色通道」將病人快速後送至後送醫院接受進一步治療。</p>
+  <p>依據全民健康保險在宅急症照護試辦計畫（113 年 5 月 24 日健保醫字第 1130110065 號公告）第四條第三項明定：</p>
+
+  <div class="green-box">
+    <strong>「本計畫照護小組應與後送醫院建立綠色通道，確保病人後送病房需求，並建立各類醫事人員及後送醫院之聯繫窗口，以利連結服務。」</strong>
+  </div>
+
+  <p>此外，照護小組須提供 24 小時電話諮詢服務、緊急訪視服務，並於計畫申請書中載明「具體後送機制」送審。本文件即為宏仁醫院在宅急症照護團隊之綠色通道標準作業流程（SOP），供團隊成員依循執行。</p>
+</div>
+
+<!-- ===== 貳、組織架構 ===== -->
+<div class="section">
+  <h2>貳、綠色通道組織架構與聯繫窗口</h2>
+  <p>宏仁醫院急診與社區醫療部作為主責單位，與後送醫院之間建立以下聯繫架構：</p>
+
+  <h3>2-1 照護小組端</h3>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="label">24 小時諮詢專線</div>
+      <div class="value">宏仁醫院急診與社區醫療部</div>
+      <div class="detail">由值班醫師或個案管理師接聽，全年無休。病人/家屬/機構照護人員皆可撥打。</div>
+    </div>
+    <div class="contact-card">
+      <div class="label">個案管理人員</div>
+      <div class="value">照護小組指定個管師</div>
+      <div class="detail">負責病人照護期間之協調、溝通及安排，銜接後送醫院聯繫窗口。可由醫師、護理人員、呼吸治療師或藥師擔任。</div>
+    </div>
+    <div class="contact-card">
+      <div class="label">主治醫師群</div>
+      <div class="value">謝豪、關曉雯、李瑋恩</div>
+      <div class="detail">負責病情評估、後送決策、醫療交班。照護期間醫師每日以通訊方式追蹤病情。</div>
+    </div>
+  </div>
+
+  <h3>2-2 後送醫院端</h3>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="label">後送醫院急診聯繫窗口</div>
+      <div class="value">（依合約簽訂之後送醫院填入）</div>
+      <div class="detail">24 小時可聯繫之急診值班主管/護理長，接受在宅急症照護後送通報。</div>
+    </div>
+    <div class="contact-card">
+      <div class="label">後送病房聯繫窗口</div>
+      <div class="value">（依合約簽訂之後送醫院填入）</div>
+      <div class="detail">確保後送病人之病房需求，優先安排床位，減少急診留觀等待。</div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>文件要求：</strong>後送醫院之聯繫窗口、電話及綠色通道運作方式，須於計畫申請書中具體載明，並經健保署分區業務組審核同意。照護小組與後送醫院之合作契約應留存備查。
+  </div>
+</div>
+
+<!-- ===== 參、啟動時機 ===== -->
+<div class="section">
+  <h2>參、後送啟動時機與判斷標準</h2>
+  <p>在宅急症照護期間，遇以下情境應考慮啟動緊急後送程序：</p>
+
+  <h3>3-1 緊急訪視適應症（PM 6:00 – AM 8:00 適用）</h3>
+  <div class="alert-box">
+    當病人出現以下任一情況，應由醫師評估是否需緊急訪視或直接啟動後送：
+  </div>
+  <table>
+    <tr><th>編號</th><th>適應症</th><th>初步判斷要點</th></tr>
+    <tr><td>1</td><td>生命徵象不穩定</td><td>SBP ≤ 90 mmHg、HR &gt; 120 bpm、SpO₂ &lt; 90%（補氧後仍低）</td></tr>
+    <tr><td>2</td><td>呼吸喘急持續未改善</td><td>呼吸次數 &gt; 30/min、使用輔助呼吸肌、端坐呼吸</td></tr>
+    <tr><td>3</td><td>譫妄或意識狀態不穩定</td><td>GCS 下降 ≥ 2 分、新發譫妄、嗜睡無法喚醒</td></tr>
+    <tr><td>4</td><td>急性疼痛發作</td><td>NRS ≥ 7 分或劇烈胸/腹痛</td></tr>
+    <tr><td>5</td><td>發燒或突發性體溫不穩定</td><td>體溫 &gt; 39.5°C 或 &lt; 35°C，對退燒藥無反應</td></tr>
+    <tr><td>6</td><td>急性腹瀉</td><td>嚴重水瀉合併脫水徵象</td></tr>
+    <tr><td>7</td><td>須立即處理之管路問題</td><td>IV 脫落合併出血、尿管阻塞/脫落（護理可判斷處置）</td></tr>
+    <tr><td>8</td><td>其他經醫師評估有立即前往需要者</td><td>依臨床判斷</td></tr>
+  </table>
+
+  <h3>3-2 需轉介住院治療（後送）之條件</h3>
+  <ul class="clean">
+    <li>病情持續惡化或不穩定，在宅治療已無法有效控制症狀</li>
+    <li>需醫院才能執行之檢查（如 CT、MRI、內視鏡等）以輔助診斷</li>
+    <li>無法在家中完成後續治療或監測（如需 ICU 等級照護）</li>
+    <li>個案或家屬明確希望轉住院治療</li>
+    <li>個案症狀無法控制，且家屬不願轉銜安寧緩和居家照護</li>
+    <li>qSOFA ≥ 2 分、SOFA ≥ 2 分（新發或惡化）</li>
+    <li>疑似壞死性筋膜炎、深部膿瘍需手術引流、肺膿瘍等</li>
+  </ul>
+
+  <div class="warn-box">
+    <strong>特別注意：</strong>結案後 14 日內轉急診或轉住院者，將不予支付該案件之回饋獎勵金。但病人安全永遠優先於給付考量，不應因獎勵金機制而延遲必要之後送決策。
+  </div>
+</div>
+
+<!-- ===== 肆、SOP流程 ===== -->
+<div class="section">
+  <h2>肆、緊急後送標準作業流程（SOP）</h2>
+
+  <div class="flow-vertical">
+
+    <div class="flow-v-step blue">
+      <div class="step-badge">1</div>
+      <div class="step-content">
+        <strong>立即評估患者狀態</strong>
+        護理師或照顧者發現異常 → 聯繫 24 小時諮詢專線 → 值班醫師透過電話或視訊（中華電信 SynDr. 平台）進行初步評估，確認生命徵象、意識狀態、症狀變化。
+      </div>
+    </div>
+    <div class="flow-v-arrow">▼</div>
+
+    <div class="flow-v-step blue">
+      <div class="step-badge">2</div>
+      <div class="step-content">
+        <strong>執行初步緊急處理</strong>
+        護理師依醫囑執行初步處置：維持呼吸道通暢、給予氧氣、補充輸液、退燒、管路處理等。若可透過緊急訪視穩定病情，則安排醫師或護理師至案家緊急訪視（PM 6:00–AM 8:00 可申報緊急訪視費）。
+      </div>
+    </div>
+    <div class="flow-v-arrow">▼</div>
+
+    <div class="flow-v-step orange">
+      <div class="step-badge">3</div>
+      <div class="step-content">
+        <strong>醫師後送決策</strong>
+        主治醫師（謝豪/關曉雯/李瑋恩）綜合評估後決定：
+        <span class="tag green">繼續在宅治療</span> 調整藥物、增加訪視頻率、加強監測。
+        <span class="tag orange">考慮後送</span> 與家屬溝通、召開家庭會議。
+        <span class="tag red">立即後送</span> 進入步驟 4。
+      </div>
+    </div>
+    <div class="flow-v-arrow">▼</div>
+
+    <div class="flow-v-step orange">
+      <div class="step-badge">4</div>
+      <div class="step-content">
+        <strong>聯繫後送醫院 — 啟動綠色通道</strong>
+        個案管理師或主治醫師撥打後送醫院急診聯繫窗口：
+        ①告知「在宅急症照護後送」身分 → ②提供病人基本資料、目前診斷、治療經過、當前生命徵象 → ③確認急診接收及病房預留。後送醫院依綠色通道機制優先處理。
+      </div>
+    </div>
+    <div class="flow-v-arrow">▼</div>
+
+    <div class="flow-v-step red">
+      <div class="step-badge">5</div>
+      <div class="step-content">
+        <strong>準備醫療資訊與轉送</strong>
+        ①備妥病歷摘要（含收案申請書、治療計畫、用藥紀錄、檢驗報告、RPM 監測趨勢資料）
+        ②與家屬/機構照護人員溝通，說明後送原因與預期處置
+        ③依病情呼叫 119 或安排交通工具轉送
+        ④確保轉送過程中生命徵象持續監測
+      </div>
+    </div>
+    <div class="flow-v-arrow">▼</div>
+
+    <div class="flow-v-step red">
+      <div class="step-badge">6</div>
+      <div class="step-content">
+        <strong>院所交接（Handoff）</strong>
+        抵達後送醫院急診後，照護小組人員（或電話）與接診醫師進行 ISBAR 交班：
+        <strong>I</strong>dentification（身分）→ <strong>S</strong>ituation（目前狀況）→ <strong>B</strong>ackground（背景/病史）→ <strong>A</strong>ssessment（評估）→ <strong>R</strong>ecommendation（建議處置）。
+        交付紙本或電子病歷摘要。
+      </div>
+    </div>
+    <div class="flow-v-arrow">▼</div>
+
+    <div class="flow-v-step green">
+      <div class="step-badge">7</div>
+      <div class="step-content">
+        <strong>後續追蹤與結案處理</strong>
+        ①於 VPN 系統登打結案資訊，結案原因選「轉醫院治療（急診/住院）」
+        ②記載後送醫院名稱、轉送日期
+        ③若為居家個案，通知原居家醫療團隊接續追蹤
+        ④團隊內部進行案例討論（事後回顧），檢討後送決策時機與處置適切性
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== 伍、RPM 角色 ===== -->
+<div class="section">
+  <h2>伍、遠端監測（RPM）在綠色通道中的角色</h2>
+  <p>宏仁醫院導入中華電信「在宅住院監測系統（RPM）」，於綠色通道啟動流程中扮演關鍵角色：</p>
+
+  <table>
+    <tr><th>階段</th><th>RPM 功能</th><th>說明</th></tr>
+    <tr>
+      <td><span class="tag blue">日常監測</span></td>
+      <td>異常值自動警示</td>
+      <td>當 IoT 設備偵測到血壓、血氧、心跳、體溫超出設定閾值，RPM 平台自動推播 LINE/APP 通知至值班護理師與醫師，觸發評估流程。</td>
+    </tr>
+    <tr>
+      <td><span class="tag orange">啟動評估</span></td>
+      <td>趨勢資料輔助決策</td>
+      <td>醫師可於 RPM 管理後台檢視病人過去 24–72 小時之生命徵象趨勢圖，判斷病情惡化速度，支持後送決策。</td>
+    </tr>
+    <tr>
+      <td><span class="tag orange">視訊評估</span></td>
+      <td>SynDr. 即時視訊</td>
+      <td>透過中華電信 SynDr. 平台進行視訊診療，醫師可直接觀察病人狀態、傷口變化、呼吸型態，減少到場評估延遲。</td>
+    </tr>
+    <tr>
+      <td><span class="tag red">後送交接</span></td>
+      <td>匯出監測報告</td>
+      <td>RPM 平台可匯出病人完整監測數據紀錄，隨病歷摘要提供後送醫院，使接診醫師掌握在宅治療期間病程變化。</td>
+    </tr>
+  </table>
+
+  <div class="note-box">
+    <strong>關鍵提醒：</strong>RPM 異常警示為「輔助」工具，不取代臨床判斷。所有後送決策仍由主治醫師依臨床綜合評估做出。病人或照顧者覺得「不對勁」時，應立即撥打 24 小時諮詢專線，不需等待 RPM 警示。
+  </div>
+</div>
+
+<!-- ===== 陸、交班模板 ===== -->
+<div class="section">
+  <h2>陸、後送交班模板（ISBAR）</h2>
+  <p>後送時建議依以下格式進行電話或面對面交班：</p>
+
+  <table>
+    <tr><th style="width:140px;">ISBAR 項目</th><th>內容</th></tr>
+    <tr>
+      <td><strong>I — 身分辨識</strong><br><span style="font-size:12px;color:var(--gray-light);">Identification</span></td>
+      <td>「我是宏仁醫院在宅急症照護團隊 ○○○ 醫師/護理師。病人姓名：○○○，身分證字號：○○○○○○，目前住在（地址/機構名稱）。」</td>
+    </tr>
+    <tr>
+      <td><strong>S — 目前狀況</strong><br><span style="font-size:12px;color:var(--gray-light);">Situation</span></td>
+      <td>「病人目前主要問題為 ___（如：肺炎治療第 5 天，出現持續高燒 39.8°C、SpO₂ 下降至 88%）。需要貴院急診接收並評估住院。」</td>
+    </tr>
+    <tr>
+      <td><strong>B — 背景資訊</strong><br><span style="font-size:12px;color:var(--gray-light);">Background</span></td>
+      <td>「過去病史：___。收案日期：___。使用抗生素：___。最近檢驗結果：CRP ___、WBC ___。RPM 監測顯示過去 24 小時 ___。」</td>
+    </tr>
+    <tr>
+      <td><strong>A — 評估</strong><br><span style="font-size:12px;color:var(--gray-light);">Assessment</span></td>
+      <td>「我判斷病人目前 ___（如：抗生素治療反應不佳，疑似抗藥性菌種感染或膿胸形成，qSOFA = 2 分）。」</td>
+    </tr>
+    <tr>
+      <td><strong>R — 建議</strong><br><span style="font-size:12px;color:var(--gray-light);">Recommendation</span></td>
+      <td>「建議貴院 ___（如：安排胸部 CT、更換廣效抗生素、收住一般病房或 ICU）。病歷摘要及 RPM 報告將一併提供。預計 ___ 分鐘內送達。」</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ===== 柒、結案資訊 ===== -->
+<div class="section">
+  <h2>柒、後送結案與品質指標</h2>
+  <h3>7-1 結案登錄</h3>
+  <p>後送轉院時，照護小組應於 VPN 系統之結案評估登錄以下資訊：</p>
+  <ul class="clean">
+    <li>結案原因：「轉醫院治療（急診/住院）」</li>
+    <li>轉院院所名稱</li>
+    <li>結案日期 ＝ 轉院當日</li>
+    <li>結案時日常生活活動能力 ADL 總分</li>
+    <li>治療經過（Discharge Summary）</li>
+    <li>長照需求評估（是否需轉介長照管理中心）</li>
+  </ul>
+
+  <h3>7-2 與後送相關之觀察指標</h3>
+  <p>健保署將以下指標作為次年度是否繼續辦理之參考，團隊應持續追蹤：</p>
+  <table>
+    <tr><th>觀察指標</th><th>計算方式</th><th>管理意涵</th></tr>
+    <tr><td>結案後 3 天內轉急診率</td><td>3 天內急診案件 ÷ 完治結案案件</td><td>反映治療完整性、是否過早結案</td></tr>
+    <tr><td>結案後 14 天內轉急診率</td><td>14 天內急診案件 ÷ 完治結案案件</td><td>反映中期治療成效</td></tr>
+    <tr><td>結案後 3 天內轉住院率</td><td>3 天內住院案件 ÷ 完治結案案件</td><td>反映病情控制穩定度</td></tr>
+    <tr><td>結案後 14 天內轉住院率</td><td>14 天內住院案件 ÷ 完治結案案件</td><td>影響回饋獎勵金（14 天內住院不予支付）</td></tr>
+    <tr><td>緩解完治率</td><td>完治結案數（排除 3 天內轉院）÷ 總收案數</td><td>整體計畫成效核心指標</td></tr>
+  </table>
+</div>
+
+<!-- ===== 捌、保險提醒 ===== -->
+<div class="section">
+  <h2>捌、給付與保險提醒</h2>
+  <p>綠色通道相關之健保給付事項整理如下，確保團隊成員瞭解費用影響：</p>
+  <table>
+    <tr><th>項目</th><th>給付規定</th></tr>
+    <tr><td>緊急訪視費 — 醫師</td><td>P8433C，3,106 點/次。限 PM 6:00–AM 8:00，同一醫師同一病人每日以一人次為限。</td></tr>
+    <tr><td>緊急訪視費 — 護理人員</td><td>P8434C，2,632 點/次。限 PM 6:00–AM 8:00，同一護理人員同一病人每日以一人次為限。</td></tr>
+    <tr><td>緊急訪視前提</td><td>除管路問題外，其他適應症須先由醫師評估病情，決定適當人員前往。相關醫囑應載於訪視紀錄。</td></tr>
+    <tr><td>回饋獎勵金</td><td>結案後 14 日內轉急診/住院者，不予支付該案件之回饋獎勵金。</td></tr>
+    <tr><td>急診個案（模式 C）</td><td>不適用回饋獎勵金，但仍可申報緊急訪視費。</td></tr>
+    <tr><td>後送費用歸屬</td><td>後送後之住院費用由後送醫院依一般住院規定申報，與本計畫分開計算。</td></tr>
+    <tr><td>部分負擔</td><td>照護期間部分負擔以每日醫療費 + 護理費之 5% 計收（含後送前之在宅照護天數）。</td></tr>
+  </table>
+
+  <div class="warn-box">
+    <strong>核心原則：</strong>病人安全永遠高於費用考量。任何延遲後送以規避獎勵金損失的行為，將可能導致不良事件並違反醫療倫理。團隊應以臨床需求為唯一後送決策依據。
+  </div>
+</div>
+
+<!-- ===== 玖、案例 ===== -->
+<div class="section">
+  <h2>玖、後送案例說明</h2>
+
+  <h3>案例：機構住民肺炎治療後惡化後送（模式 B）</h3>
+  <table>
+    <tr><th style="width:100px;">項目</th><th>內容</th></tr>
+    <tr><td>病人</td><td>吳先生，65 歲男性，照護機構巡診個案</td></tr>
+    <tr><td>過去病史</td><td>COPD、高血壓、糖尿病</td></tr>
+    <tr><td>急症診斷</td><td>肺炎（Pneumonia）</td></tr>
+    <tr><td>4/19</td><td>發燒、喘、痰多黃稠、SpO₂ 96%。CRP 13.6、WBC 24.0×10³。啟動在宅急症照護模式 B，開立抗生素治療 5 天。</td></tr>
+    <tr><td>4/22</td><td>治療反應不佳：SpO₂ &lt; 93%、呼吸 28 次/分、呼吸費力。CRP 升至 18。</td></tr>
+    <tr><td>後送決策</td><td>主治醫師判斷在宅治療無法有效控制，啟動綠色通道後送。</td></tr>
+    <tr><td>後送過程</td><td>聯繫後送醫院急診窗口 → ISBAR 交班 → 119 轉送 → 急診留觀 2 天。</td></tr>
+    <tr><td>4/23–5/3</td><td>入住胸腔內科病房，接受進階抗生素治療 14 天後穩定出院。</td></tr>
+    <tr><td>後續追蹤</td><td>出院後回歸機構，由原照護團隊持續門診追蹤。</td></tr>
+  </table>
+
+  <div class="note-box">
+    <strong>案例啟示：</strong>此案例顯示在宅治療 3 天後 CRP 持續上升、呼吸惡化，為後送之明確指標。團隊於確認惡化趨勢後當日即啟動後送，未因「目標天數」壓力而延誤。RPM 監測之 SpO₂ 趨勢下降為早期警訊來源。
+  </div>
+</div>
+
+<!-- ===== 拾、附則 ===== -->
+<div class="section">
+  <h2>拾、附則</h2>
+  <ul class="clean">
+    <li>本 SOP 應於團隊教育訓練時進行實地演練（Drill），建議每半年至少一次</li>
+    <li>後送醫院聯繫窗口電話如有變更，個案管理師應於 3 個工作日內更新</li>
+    <li>每次後送案例應於 7 日內完成團隊內部案例討論，並留存紀錄</li>
+    <li>本文件依據健保署 113 年 5 月 24 日健保醫字第 1130110065 號公告編製，若公告修訂則同步更新</li>
+    <li>本 SOP 列入計畫申請書「具體後送機制」章節</li>
+  </ul>
+</div>
+
+<div class="footer">
+  宏仁醫院急診與社區醫療部　｜　在宅急症照護試辦計畫 — 緊急後送綠色通道 SOP<br>
+  依據健保署 113 年 5 月 24 日健保醫字第 1130110065 號公告、教育訓練公版講義編製<br>
+  主治醫師：謝豪、關曉雯、李瑋恩
+</div>
+
+</div>
+</body>
+</html>

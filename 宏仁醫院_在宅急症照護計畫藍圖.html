@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宏仁醫院 — 在宅急症照護試辦計畫藍圖</title>
+<style>
+  :root {
+    --navy: #0b1d3a;
+    --blue-dark: #1a3a5c;
+    --blue-mid: #2c5f8a;
+    --blue-light: #4a90c4;
+    --blue-accent: #6db3f2;
+    --blue-pale: #d6e9f8;
+    --blue-bg: #eef5fb;
+    --white: #ffffff;
+    --gray-text: #3a4a5c;
+    --gray-light: #8a9ab0;
+    --border: #c3d8ec;
+    --highlight: #ffc940;
+    --green: #2e9e6a;
+    --red-soft: #d94f4f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    background: var(--blue-bg);
+    color: var(--gray-text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  .page-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue-dark) 50%, var(--blue-mid) 100%);
+    color: var(--white);
+    padding: 48px 40px 36px;
+    text-align: center;
+  }
+  .page-header h1 { font-size: 28px; font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+  .page-header .subtitle { font-size: 16px; color: var(--blue-pale); font-weight: 400; }
+  .page-header .org { font-size: 14px; color: var(--blue-accent); margin-top: 12px; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 24px 60px; }
+
+  .section { background: var(--white); border-radius: 10px; padding: 28px 32px; margin-bottom: 24px; border: 1px solid var(--border); }
+  .section h2 {
+    font-size: 20px; color: var(--blue-dark); border-left: 4px solid var(--blue-light);
+    padding-left: 14px; margin-bottom: 18px; font-weight: 700;
+  }
+  .section h3 { font-size: 16px; color: var(--blue-mid); margin: 16px 0 10px; font-weight: 600; }
+
+  p { margin-bottom: 12px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; }
+  th, td { padding: 10px 14px; border: 1px solid var(--border); text-align: left; }
+  th { background: var(--blue-dark); color: var(--white); font-weight: 600; white-space: nowrap; }
+  td { background: var(--white); }
+  tr:nth-child(even) td { background: var(--blue-bg); }
+
+  .flow-box {
+    display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin: 20px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: var(--blue-dark); color: var(--white); border-radius: 8px;
+    padding: 14px 18px; flex: 1 1 140px; max-width: 200px; text-align: center;
+    font-size: 13px; line-height: 1.5; position: relative;
+  }
+  .flow-step .step-num {
+    display: inline-block; background: var(--highlight); color: var(--navy);
+    font-weight: 700; border-radius: 50%; width: 26px; height: 26px;
+    line-height: 26px; font-size: 13px; margin-bottom: 6px;
+  }
+  .flow-arrow {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; color: var(--blue-light); padding: 0 4px; flex: 0 0 32px;
+  }
+
+  .tag {
+    display: inline-block; background: var(--blue-pale); color: var(--blue-dark);
+    padding: 2px 10px; border-radius: 4px; font-size: 13px; margin: 2px 4px 2px 0;
+    font-weight: 500;
+  }
+  .tag.green { background: #d4f0e0; color: #1a6b3f; }
+  .tag.orange { background: #fde8c8; color: #8a5a1a; }
+
+  ul.clean { list-style: none; padding: 0; }
+  ul.clean li { padding: 4px 0 4px 20px; position: relative; }
+  ul.clean li::before { content: "▸"; position: absolute; left: 0; color: var(--blue-light); font-weight: 700; }
+
+  .note-box {
+    background: var(--blue-pale); border-left: 4px solid var(--blue-accent);
+    padding: 14px 18px; border-radius: 0 6px 6px 0; margin: 14px 0; font-size: 14px;
+  }
+
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0; }
+  .team-card {
+    background: var(--blue-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px; text-align: center;
+  }
+  .team-card .role { font-size: 12px; color: var(--gray-light); margin-bottom: 4px; }
+  .team-card .name { font-size: 16px; font-weight: 700; color: var(--blue-dark); }
+
+  .footer {
+    text-align: center; padding: 24px; color: var(--gray-light); font-size: 12px;
+    border-top: 1px solid var(--border); margin-top: 32px;
+  }
+
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    .section { border: 1px solid #ccc; page-break-inside: avoid; }
+    .page-header { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 16px 12px 40px; }
+    .section { padding: 18px 16px; }
+    .flow-box { flex-direction: column; align-items: center; }
+    .flow-arrow { transform: rotate(90deg); padding: 4px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>全民健康保險在宅急症照護試辦計畫</h1>
+  <div class="subtitle">Hospital-at-Home (HAH) 執行藍圖</div>
+  <div class="org">主責機構：宏仁醫院　｜　執行團隊：宏仁醫院急診與社區醫療部</div>
+</div>
+
+<div class="container">
+
+<!-- ===== 1. 計畫總覽 ===== -->
+<div class="section">
+  <h2>一、計畫總覽</h2>
+  <p>本計畫依據全民健康保險會協定年度醫療給付費用總額事項，由宏仁醫院擔任主責機構，提供肺炎、尿路感染、軟組織感染（蜂窩性組織炎）三大適應症之在宅急症照護服務，作為住院之替代方案。</p>
+  <h3>計畫目的</h3>
+  <ul class="clean">
+    <li>提供急症病人適當之居家醫療照護，避免因急性問題住院，促使醫療資源有效應用</li>
+    <li>減少照護機構住民因急性問題往返醫院，提供適切之急性照護</li>
+    <li>強化各級醫療院所垂直性轉銜合作，提升照護品質</li>
+    <li>導入「中華電信在宅醫療監控與遠距醫療平台」（SynDr. / RPM），以科技輔助提升在宅照護安全性</li>
+  </ul>
+
+  <h3>照護團隊</h3>
+  <div class="team-grid">
+    <div class="team-card"><div class="role">主治醫師</div><div class="name">謝豪 醫師</div></div>
+    <div class="team-card"><div class="role">主治醫師</div><div class="name">關曉雯 醫師</div></div>
+    <div class="team-card"><div class="role">主治醫師</div><div class="name">李瑋恩 醫師</div></div>
+  </div>
+  <p>另含護理師、藥師、呼吸治療師、個案管理人員等，組成完整照護小組。</p>
+
+  <h3>收案適應症</h3>
+  <table>
+    <tr><th>疾病別</th><th>ICD-10</th><th>目標天數</th><th>上限天數</th></tr>
+    <tr><td>肺炎</td><td>J12–J18、J20–J22、J69.0</td><td>9 天</td><td>14 天</td></tr>
+    <tr><td>尿路感染</td><td>N10、N34、N30.0/3/8/9、N39.0</td><td>7 天</td><td>9 天</td></tr>
+    <tr><td>軟組織感染</td><td>L03.0–L03.3、L03.8、L03.9</td><td>6 天</td><td>8 天</td></tr>
+  </table>
+</div>
+
+<!-- ===== 2. 收案流程 ===== -->
+<div class="section">
+  <h2>二、收案對象與三大模式</h2>
+  <table>
+    <tr><th>模式</th><th>收案來源</th><th>說明</th></tr>
+    <tr><td><span class="tag">模式 A</span></td><td>居家個案</td><td>居家醫療照護整合計畫（居整計畫）、居家照護、居家安寧、呼吸器依賴患者居家照護階段之個案</td></tr>
+    <tr><td><span class="tag">模式 B</span></td><td>機構住民</td><td>參與衛福部「減少照護機構住民至醫療機構就醫方案」之照護機構住民</td></tr>
+    <tr><td><span class="tag">模式 C</span></td><td>急診個案</td><td>限失能（巴氏量表 &lt; 60 分）或因疾病特性致外出就醫不便者</td></tr>
+  </table>
+</div>
+
+<!-- ===== 3. 照護流程藍圖 ===== -->
+<div class="section">
+  <h2>三、照護流程藍圖（以模式 C 急診個案為例）</h2>
+  <p>以下為您指定之情境：病人經急診診斷 → 急診觀察24小時 → 返回機構/居家 → 在宅治療。</p>
+
+  <div class="flow-box">
+    <div class="flow-step"><div class="step-num">1</div><br>急診就診<br><small>診斷感染症</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="step-num">2</div><br>急診觀察 24hr<br><small>啟動治療、抽血檢驗</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="step-num">3</div><br>評估收案<br><small>符合適應症、取得同意書</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="step-num">4</div><br>出院返回機構/居家<br><small>架設 IoT 監測設備</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step" style="background:var(--blue-mid);"><div class="step-num">5</div><br>在宅急症照護<br><small>每日護理＋通訊診療</small></div>
+  </div>
+
+  <h3>第 1 階段：急診就診與診斷</h3>
+  <ul class="clean">
+    <li>病人至宏仁醫院急診就診，主治醫師（謝豪／關曉雯／李瑋恩）進行初步評估</li>
+    <li>依收案適應症標準判定是否符合肺炎（≥3/4 項）、尿路感染（≥2/4 項）或軟組織感染（≥3/4 項）</li>
+    <li>開立基本檢驗：CBC/DC、CRP、U/A（尿路感染）、Blood culture、相關影像學檢查</li>
+    <li>排除嚴重度過高（qSOFA ≥ 2、CURB-65 ≥ 4）或不適合在宅照護者</li>
+  </ul>
+
+  <h3>第 2 階段：急診觀察 24 小時</h3>
+  <ul class="clean">
+    <li>於急診觀察區給予初始抗生素治療（首劑 IV 抗生素）</li>
+    <li>觀察病人對治療反應：體溫、血壓、心跳、血氧、意識狀態</li>
+    <li>確認無藥物過敏反應、無需緊急手術介入</li>
+    <li>個案管理人員同步聯繫照護機構或家屬，確認居家環境適宜性</li>
+    <li>向病人與家屬說明在宅急症照護計畫內容，取得書面同意書</li>
+  </ul>
+
+  <h3>第 3 階段：收案評估與準備</h3>
+  <ul class="clean">
+    <li>主治醫師完成「收案適應症」勾選確認、擬定醫療治療計畫（Admission Summary）</li>
+    <li>收案後 24 小時內至健保署 VPN 系統登打收案申請書</li>
+    <li>醫師收案當日完成實地訪視，申報「醫師收案評估費」（P8421C，2,640 點）</li>
+    <li>協助病人綁定虛擬（行動）健保卡（獎勵 200 點）</li>
+    <li>聯繫藥局備藥、安排護理師排班</li>
+  </ul>
+
+  <h3>第 4 階段：出院轉銜與 IoT 設備架設</h3>
+  <ul class="clean">
+    <li>安排病人返回照護機構或居家</li>
+    <li>護理師至案家架設「中華電信在宅醫療監控與遠距醫療平台」相關設備（詳見第五章）</li>
+    <li>教導病人/照顧者使用 IoT 監測設備（血壓計、血氧機、體溫計等）</li>
+    <li>確認 24 小時諮詢專線暢通、後送醫院綠色通道聯繫窗口</li>
+  </ul>
+
+  <h3>第 5 階段：在宅急症照護期間</h3>
+  <table>
+    <tr><th>服務項目</th><th>頻率</th><th>說明</th></tr>
+    <tr><td>護理師實地訪視</td><td>每日</td><td>評估生命徵象、注射治療、傷口照護、衛教指導</td></tr>
+    <tr><td>醫師訪視/通訊診療</td><td>依病情需求</td><td>醫師得以視訊方式進行通訊診療，需於 VPN 登打紀錄</td></tr>
+    <tr><td>遠端生命徵象監測</td><td>持續（每日）</td><td>透過中華電信 RPM 平台即時監測血壓、血氧、心跳、體溫</td></tr>
+    <tr><td>藥事人員訪視</td><td>1 次為原則</td><td>用藥評估、藥品分裝、餘藥檢核</td></tr>
+    <tr><td>呼吸治療師訪視</td><td>至多 3 次</td><td>有呼吸照護需求者，提供噴霧治療/氧氣治療指導</td></tr>
+    <tr><td>24 小時電話諮詢</td><td>隨時</td><td>病人/家屬/機構照護者皆可撥打諮詢專線</td></tr>
+    <tr><td>緊急訪視</td><td>必要時</td><td>PM 6:00–AM 8:00，醫師 3,106 點/次、護理師 2,632 點/次</td></tr>
+  </table>
+
+  <h3>第 6 階段：結案與追蹤</h3>
+  <ul class="clean">
+    <li>結案條件：完成治療、病人轉急診或住院、死亡、病人/家屬要求、照護天數達上限</li>
+    <li>結案後回歸原居家醫療照護計畫，或門診追蹤</li>
+    <li>若提前完治結案，可獲回饋獎勵金 ＝（每件基本點數 − 實際申報點數）× 80%</li>
+    <li>結案後 14 日內轉急診/住院者不予支付獎勵金</li>
+  </ul>
+</div>
+
+<!-- ===== 4. 排除條件 ===== -->
+<div class="section">
+  <h2>四、不適合在宅照護之排除條件</h2>
+  <ul class="clean">
+    <li>院內型肺炎（HAP）；90 天內有多重抗藥性菌種（MDRO）培養紀錄</li>
+    <li>免疫不全患者（器官移植、血液腫瘤、未控制 HIV 等）</li>
+    <li>生命徵象不穩定：qSOFA ≥ 2 ± SOFA ≥ 2、CRB-65 = 4 或 CURB-65 = 4–5</li>
+    <li>病人在家無法自理、無人照料、醫療依從性差</li>
+    <li>軟組織感染範圍過大或過深，需手術清創者</li>
+    <li>懷疑壞死性筋膜炎或腔室症候群</li>
+  </ul>
+</div>
+
+<!-- ===== 5. 中華電信平台 ===== -->
+<div class="section">
+  <h2>五、中華電信在宅醫療監控與遠距醫療平台整合方案</h2>
+  <p>宏仁醫院導入中華電信「SynDr. 遠距醫療視訊平台」與「在宅住院監測系統（RPM）」，建構完整之在宅急症照護科技輔助架構。</p>
+
+  <h3>5-1 SynDr. 遠距醫療視訊平台</h3>
+  <table>
+    <tr><th>功能</th><th>說明</th></tr>
+    <tr><td>視訊診療</td><td>醫師透過平台進行通訊診療，病人免下載 APP，透過簡訊連結即可加入視訊診間</td></tr>
+    <tr><td>虛擬健保卡驗證</td><td>與虛擬健保卡整合，符合健保申報需求</td></tr>
+    <tr><td>HIS 介接</td><td>支援 HL7 FHIR 格式資料交換，與醫院資訊系統串接</td></tr>
+    <tr><td>雲端即時錄影</td><td>通訊診療全程雲端錄影存檔，供醫事查核</td></tr>
+    <tr><td>資安合規</td><td>符合衛福部資訊安全規範，數據加密傳輸與雲端儲存</td></tr>
+    <tr><td>診後線上付款</td><td>看診結束後直接線上付費，未來整合電子處方箋</td></tr>
+  </table>
+
+  <h3>5-2 在宅住院監測系統（RPM）</h3>
+  <table>
+    <tr><th>監測項目</th><th>IoT 設備</th><th>傳輸方式</th></tr>
+    <tr><td>血壓/心跳</td><td>藍芽血壓計（如 Chiline 全家寶/FORA 福爾）</td><td>藍芽 → RPM 管理後台</td></tr>
+    <tr><td>血氧/心跳/呼吸</td><td>指夾式血氧機（Chiline/AULISA）</td><td>藍芽 → RPM 管理後台</td></tr>
+    <tr><td>體溫</td><td>手持式額溫/耳溫槍（FORA/ROSSMAX）</td><td>手動記錄或藍芽傳輸</td></tr>
+    <tr><td>呼吸/心跳/睡眠</td><td>iCue 智慧感應床墊（選配）</td><td>Wi-Fi → 管理平台</td></tr>
+    <tr><td>血糖</td><td>藍芽傳輸血糖機（依醫囑需求）</td><td>藍芽 → RPM 管理後台</td></tr>
+  </table>
+
+  <h3>5-3 平台整合運作流程</h3>
+  <div class="flow-box">
+    <div class="flow-step"><div class="step-num">A</div><br>IoT 設備量測<br><small>病人/照顧者操作</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="step-num">B</div><br>數據即時上傳<br><small>中華電信 RPM 雲端</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="step-num">C</div><br>醫護端監測判讀<br><small>管理後台/APP</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="step-num">D</div><br>異常警示通知<br><small>LINE/APP 推播</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step" style="background:var(--red-soft);"><div class="step-num">E</div><br>醫療介入<br><small>視訊/緊急訪視/後送</small></div>
+  </div>
+
+  <div class="note-box">
+    <strong>健保給付：</strong>遠端生命徵象監測費（P8435C）每日 400 點，含設備成本、架設、教導使用、醫事人員監測判讀及行政成本。照護小組應將監測設備類型與使用頻率記載於病歷並保留照片備查。
+  </div>
+</div>
+
+<!-- ===== 6. 後送機制 ===== -->
+<div class="section">
+  <h2>六、後送機制與緊急應變</h2>
+  <ul class="clean">
+    <li>與後送醫院建立綠色通道，確保病人後送病房需求</li>
+    <li>建立各類醫事人員及後送醫院之聯繫窗口</li>
+    <li>緊急訪視適應症：生命徵象不穩定、呼吸喘急持續未改善、譫妄/意識不穩、急性疼痛、發燒、急性腹瀉、管路問題等</li>
+    <li>啟動後送程序：醫師評估需住院 → 聯繫後送醫院 → 安排轉送</li>
+  </ul>
+</div>
+
+<!-- ===== 7. 教育訓練 ===== -->
+<div class="section">
+  <h2>七、教育訓練需求</h2>
+  <table>
+    <tr><th>序號</th><th>課程名稱</th><th>時數</th><th>備註</th></tr>
+    <tr><td>1</td><td>在宅急症照護試辦計畫介紹及申請</td><td>1 小時</td><td>第一年限實體課程</td></tr>
+    <tr><td>2</td><td>在宅急症照護實務運作（含感染症抗生素使用建議）</td><td>2 小時</td><td>第一年限實體課程</td></tr>
+    <tr><td>3</td><td>臨床檢驗(查)實務運用、團隊照護機制</td><td>1 小時</td><td>第一年限實體課程</td></tr>
+    <tr><td colspan="4" style="text-align:center; color:var(--gray-light);">每年繼續教育 4 小時（得以線上課程方式進行），講師須為健保署認可之師資</td></tr>
+  </table>
+</div>
+
+<!-- ===== 8. 預算 ===== -->
+<div class="section">
+  <h2>八、預算來源</h2>
+  <p>宏仁醫院屬地區醫院層級，計畫經費由醫院總額「地區醫院全人全社區照護計畫」專款項目下支應。虛擬健保卡獎勵金由「提升院所智慧化資訊機制」項下支應。點值結算採浮動點值，每點不高於 1 元。</p>
+</div>
+
+<div class="footer">
+  宏仁醫院急診與社區醫療部　｜　全民健康保險在宅急症照護試辦計畫藍圖<br>
+  本文件依據健保署 113 年 5 月 24 日健保醫字第 1130110065 號公告編製<br>
+  主治醫師：謝豪、關曉雯、李瑋恩
+</div>
+</div>
+
+</body>
+</html>

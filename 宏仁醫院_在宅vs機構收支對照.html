@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宏仁醫院 — 在宅 vs 機構 收支試算對照（v2）</title>
+<style>
+  :root{--navy:#0b1d3a;--blue-dark:#1a3a5c;--blue-mid:#2c5f8a;--blue-light:#4a90c4;--blue-accent:#6db3f2;--blue-pale:#d6e9f8;--blue-bg:#eef5fb;--white:#fff;--gray-text:#3a4a5c;--gray-light:#8a9ab0;--border:#c3d8ec;--green:#2e9e6a;--green-dark:#1a6b3f;--green-pale:#e2f5ec;--red:#d94f4f;--red-pale:#fce8e8;--yellow-pale:#fdf5e0;--orange:#e67e22;--orange-pale:#fdf0e0;--highlight:#ffc940}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;background:var(--blue-bg);color:var(--gray-text);line-height:1.7;font-size:14px}
+  .page-header{background:linear-gradient(135deg,var(--navy) 0%,var(--blue-dark) 50%,var(--blue-mid) 100%);color:var(--white);padding:36px 40px 28px;text-align:center}
+  .page-header h1{font-size:22px;font-weight:700;letter-spacing:2px;margin-bottom:4px}
+  .page-header .subtitle{font-size:14px;color:var(--blue-pale)}
+  .page-header .org{font-size:12px;color:var(--blue-accent);margin-top:8px}
+  .container{max-width:1040px;margin:0 auto;padding:0 20px 60px}
+  .tab-bar{display:flex;gap:0;margin-top:-1px;position:sticky;top:0;z-index:10;background:var(--blue-bg);padding:16px 0 0}
+  .tab-btn{flex:1;padding:14px 20px;font-size:15px;font-weight:700;border:2px solid var(--border);border-bottom:none;border-radius:10px 10px 0 0;background:var(--white);color:var(--gray-light);cursor:pointer;text-align:center;transition:all .2s}
+  .tab-btn:hover{color:var(--blue-mid);background:#f0f6fc}
+  .tab-btn.active{color:var(--white);background:var(--blue-dark);border-color:var(--blue-dark)}
+  .tab-btn .tab-emoji{font-size:18px;margin-right:6px}
+  .tab-panel{display:none;background:var(--white);border:2px solid var(--blue-dark);border-top:none;border-radius:0 0 10px 10px;padding:28px 30px;margin-bottom:24px}
+  .tab-panel.active{display:block}
+  .section{margin-bottom:22px}
+  .section h2{font-size:18px;color:var(--blue-dark);border-left:4px solid var(--blue-light);padding-left:12px;margin-bottom:14px;font-weight:700}
+  .section h3{font-size:15px;color:var(--blue-mid);margin:14px 0 8px;font-weight:600}
+  p{margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:13px}
+  th,td{padding:8px 11px;border:1px solid var(--border);text-align:left;vertical-align:top}
+  th{background:var(--blue-dark);color:var(--white);font-weight:600;white-space:nowrap}
+  td{background:var(--white)}
+  tr:nth-child(even) td{background:var(--blue-bg)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  th.num{text-align:right}
+  .total-row td{font-weight:700;background:var(--blue-pale)!important;color:var(--navy);border-top:2px solid var(--blue-mid)}
+  .subtotal-row td{font-weight:600;background:var(--yellow-pale)!important;color:var(--blue-dark)}
+  .surplus-row td{font-weight:700;font-size:14px}
+  .surplus-row.positive td{background:var(--green-pale)!important;color:var(--green)}
+  .cat-row td{background:var(--blue-pale)!important;font-weight:600;color:var(--navy);font-size:12px}
+  .note-box{background:var(--blue-pale);border-left:4px solid var(--blue-accent);padding:12px 16px;border-radius:0 6px 6px 0;margin:12px 0;font-size:13px}
+  .green-box{background:var(--green-pale);border-left:4px solid var(--green);padding:12px 16px;border-radius:0 6px 6px 0;margin:12px 0;font-size:13px;color:var(--green-dark)}
+  .warn-box{background:var(--orange-pale);border-left:4px solid var(--orange);padding:12px 16px;border-radius:0 6px 6px 0;margin:12px 0;font-size:13px;color:#6d3a0a}
+  .alert-box{background:var(--red-pale);border-left:4px solid var(--red);padding:12px 16px;border-radius:0 6px 6px 0;margin:12px 0;font-size:13px;color:#5a1a1a}
+  .assumptions{background:var(--yellow-pale);border:1px solid #e8d5a0;border-radius:8px;padding:14px 18px;margin:14px 0;font-size:13px}
+  .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+  .summary-card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:14px 18px;text-align:center}
+  .summary-card .disease{font-size:14px;font-weight:700;color:var(--blue-dark);margin-bottom:4px}
+  .summary-card .amount{font-size:20px;font-weight:700}
+  .summary-card .amount.green{color:var(--green)}
+  .summary-card .label{font-size:11px;color:var(--gray-light);margin-top:4px}
+  .footer{text-align:center;padding:20px;color:var(--gray-light);font-size:12px;border-top:1px solid var(--border);margin-top:20px}
+  @media print{body{background:#fff}.tab-bar{display:none}.tab-panel{display:block!important;border:1px solid #ccc;page-break-before:always}}
+  @media (max-width:640px){.container{padding:0 10px 40px}.tab-panel{padding:16px 14px}table{font-size:12px}th,td{padding:6px 7px}}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>在宅急症照護 — 在宅 vs 機構 收支試算對照</h1>
+  <div class="subtitle">Tab 1：在宅個案（模式 A / C）｜ Tab 2：照護機構住民（模式 B）｜ 方案 A（院內自有設備）</div>
+  <div class="org">宏仁醫院急診與社區醫療部　｜　主治醫師：謝豪、關曉雯、李瑋恩</div>
+</div>
+
+<div class="container">
+<div class="tab-bar">
+  <div class="tab-btn active" onclick="switchTab('home')"><span class="tab-emoji">🏠</span>在宅個案（模式 A / C）</div>
+  <div class="tab-btn" onclick="switchTab('inst')"><span class="tab-emoji">🏥</span>照護機構住民（模式 B）</div>
+</div>
+
+<!-- ======================== TAB 1: 在宅 ======================== -->
+<div class="tab-panel active" id="tab-home">
+<div class="assumptions">
+  <strong>在宅個案假設：</strong>方案 A（院內自有 IoT 設備）、目標天數完治、0 次緊急訪視、1 點 = 1 元、肺炎含 RT 及噴霧治療指導。SynDr. 月租 6,000/月、HIS 建置 100,000（首年），年收案 50 案攤提。
+</div>
+
+<!-- UTI home -->
+<div class="section">
+  <h2>🔬 尿路感染 — 在宅 7 天</h2>
+  <h3>（A）健保收入</h3>
+  <table>
+    <tr><th>收入項目</th><th>代碼</th><th class="num">點數</th><th class="num">數量</th><th class="num">小計</th></tr>
+    <tr><td>每日醫療費</td><td>P8406C</td><td class="num">2,733</td><td class="num">7</td><td class="num">19,131</td></tr>
+    <tr><td>每日護理費</td><td>P8416C</td><td class="num">1,755</td><td class="num">7</td><td class="num">12,285</td></tr>
+    <tr><td>醫師收案評估費</td><td>P8421C</td><td class="num">2,640</td><td class="num">1</td><td class="num">2,640</td></tr>
+    <tr><td>藥事照護費</td><td>P8422C</td><td class="num">1,100</td><td class="num">1</td><td class="num">1,100</td></tr>
+    <tr><td>遠端監測費</td><td>P8435C</td><td class="num">400</td><td class="num">7</td><td class="num">2,800</td></tr>
+    <tr><td>虛擬健保卡獎勵</td><td>—</td><td class="num">200</td><td class="num">1</td><td class="num">200</td></tr>
+    <tr class="total-row"><td colspan="4">收入合計</td><td class="num">38,156</td></tr>
+  </table>
+  <h3>（B）估計成本</h3>
+  <table>
+    <tr><th>成本項目</th><th>說明</th><th class="num">金額</th></tr>
+    <tr class="cat-row"><td colspan="3">▎藥品與耗材</td></tr>
+    <tr><td>抗生素藥費</td><td>IV Ceftriaxone 2g QD × 7 天（含輸液套、NS）</td><td class="num">4,200</td></tr>
+    <tr><td>口服藥物</td><td>退燒/止痛/症狀治療</td><td class="num">350</td></tr>
+    <tr><td>檢驗耗材</td><td>POCT（CRP、U/A）、抽血管、針具</td><td class="num">1,200</td></tr>
+    <tr><td>注射耗材/特材</td><td>留置針、輸液套、紗布、消毒液</td><td class="num">700</td></tr>
+    <tr class="cat-row"><td colspan="3">▎人事成本</td></tr>
+    <tr><td>醫師人事成本</td><td>收案訪視 + 通訊診療（約 2–3 次）</td><td class="num">4,000</td></tr>
+    <tr><td>護理師人事成本</td><td>每日訪視 × 7 天（含交通時間約 1hr/次）</td><td class="num">10,500</td></tr>
+    <tr><td>藥師訪視人事成本</td><td>1 次訪視</td><td class="num">800</td></tr>
+    <tr><td>交通費用</td><td>護理師每日出勤交通（7 趟）</td><td class="num">1,400</td></tr>
+    <tr class="cat-row"><td colspan="3">▎中華電信平台</td></tr>
+    <tr><td>SynDr. 平台月租攤提</td><td>6,000/月 × 12 ÷ 50 案</td><td class="num">1,440</td></tr>
+    <tr><td>HIS 串接建置攤提（首年）</td><td>100,000 ÷ 50 案</td><td class="num">2,000</td></tr>
+    <tr><td>RPM 平台費</td><td>300/人/月 × 7/30 天</td><td class="num">70</td></tr>
+    <tr><td>設備消毒/包裝</td><td>每案</td><td class="num">50</td></tr>
+    <tr class="cat-row"><td colspan="3">▎行政管理</td></tr>
+    <tr><td>行政管理/VPN維護</td><td>個案管理、資料登打、協調聯繫</td><td class="num">1,500</td></tr>
+    <tr class="total-row"><td colspan="2">成本合計</td><td class="num">28,210</td></tr>
+  </table>
+  <table><tr class="surplus-row positive"><td>結餘</td><td class="num">＋9,946（盈餘率 26.1%）</td></tr></table>
+</div>
+
+<!-- Cellulitis home -->
+<div class="section">
+  <h2>🩹 蜂窩性組織炎 — 在宅 6 天</h2>
+  <h3>（A）健保收入</h3>
+  <table>
+    <tr><th>收入項目</th><th>代碼</th><th class="num">點數</th><th class="num">數量</th><th class="num">小計</th></tr>
+    <tr><td>每日醫療費</td><td>P8411C</td><td class="num">3,105</td><td class="num">6</td><td class="num">18,630</td></tr>
+    <tr><td>每日護理費</td><td>P8416C</td><td class="num">1,755</td><td class="num">6</td><td class="num">10,530</td></tr>
+    <tr><td>醫師收案評估費</td><td>P8421C</td><td class="num">2,640</td><td class="num">1</td><td class="num">2,640</td></tr>
+    <tr><td>藥事照護費</td><td>P8422C</td><td class="num">1,100</td><td class="num">1</td><td class="num">1,100</td></tr>
+    <tr><td>遠端監測費</td><td>P8435C</td><td class="num">400</td><td class="num">6</td><td class="num">2,400</td></tr>
+    <tr><td>虛擬健保卡獎勵</td><td>—</td><td class="num">200</td><td class="num">1</td><td class="num">200</td></tr>
+    <tr class="total-row"><td colspan="4">收入合計</td><td class="num">35,500</td></tr>
+  </table>
+  <h3>（B）估計成本</h3>
+  <table>
+    <tr><th>成本項目</th><th>說明</th><th class="num">金額</th></tr>
+    <tr class="cat-row"><td colspan="3">▎藥品與耗材</td></tr>
+    <tr><td>抗生素藥費</td><td>IV Cefazolin / Oxacillin × 6 天</td><td class="num">3,600</td></tr>
+    <tr><td>口服藥物</td><td>退燒/止痛/step-down 抗生素</td><td class="num">400</td></tr>
+    <tr><td>傷口照護耗材</td><td>紗布、生理食鹽水、消毒液、敷料</td><td class="num">1,000</td></tr>
+    <tr><td>檢驗耗材</td><td>POCT（CRP）、抽血管、針具</td><td class="num">900</td></tr>
+    <tr><td>注射耗材/特材</td><td>留置針、輸液套</td><td class="num">600</td></tr>
+    <tr class="cat-row"><td colspan="3">▎人事成本</td></tr>
+    <tr><td>醫師人事成本</td><td>收案訪視 + 通訊診療（約 2 次）</td><td class="num">3,500</td></tr>
+    <tr><td>護理師人事成本</td><td>每日訪視 × 6 天（含傷口照護）</td><td class="num">10,200</td></tr>
+    <tr><td>藥師訪視人事成本</td><td>1 次訪視</td><td class="num">800</td></tr>
+    <tr><td>交通費用</td><td>護理師每日出勤交通（6 趟）</td><td class="num">1,200</td></tr>
+    <tr class="cat-row"><td colspan="3">▎中華電信平台</td></tr>
+    <tr><td>SynDr. 平台月租攤提</td><td>6,000/月 × 12 ÷ 50 案</td><td class="num">1,440</td></tr>
+    <tr><td>HIS 串接建置攤提（首年）</td><td>100,000 ÷ 50 案</td><td class="num">2,000</td></tr>
+    <tr><td>RPM 平台費</td><td>300/人/月 × 6/30 天</td><td class="num">60</td></tr>
+    <tr><td>設備消毒/包裝</td><td>每案</td><td class="num">50</td></tr>
+    <tr class="cat-row"><td colspan="3">▎行政管理</td></tr>
+    <tr><td>行政管理/VPN維護</td><td>個案管理、資料登打、協調聯繫</td><td class="num">1,400</td></tr>
+    <tr class="total-row"><td colspan="2">成本合計</td><td class="num">27,150</td></tr>
+  </table>
+  <table><tr class="surplus-row positive"><td>結餘</td><td class="num">＋8,350（盈餘率 23.5%）</td></tr></table>
+</div>
+
+<!-- Pneumonia home -->
+<div class="section">
+  <h2>🫁 肺炎 — 在宅 9 天</h2>
+  <h3>（A）健保收入</h3>
+  <table>
+    <tr><th>收入項目</th><th>代碼</th><th class="num">點數</th><th class="num">數量</th><th class="num">小計</th></tr>
+    <tr><td>每日醫療費</td><td>P8401C</td><td class="num">3,734</td><td class="num">9</td><td class="num">33,606</td></tr>
+    <tr><td>每日護理費</td><td>P8416C</td><td class="num">1,755</td><td class="num">9</td><td class="num">15,795</td></tr>
+    <tr><td>醫師收案評估費</td><td>P8421C</td><td class="num">2,640</td><td class="num">1</td><td class="num">2,640</td></tr>
+    <tr><td>藥事照護費</td><td>P8422C</td><td class="num">1,100</td><td class="num">1</td><td class="num">1,100</td></tr>
+    <tr><td>呼吸治療師訪視費</td><td>P8426C</td><td class="num">1,050</td><td class="num">1</td><td class="num">1,050</td></tr>
+    <tr><td>噴霧治療指導費</td><td>P8431C</td><td class="num">1,000</td><td class="num">1</td><td class="num">1,000</td></tr>
+    <tr><td>遠端監測費</td><td>P8435C</td><td class="num">400</td><td class="num">9</td><td class="num">3,600</td></tr>
+    <tr><td>虛擬健保卡獎勵</td><td>—</td><td class="num">200</td><td class="num">1</td><td class="num">200</td></tr>
+    <tr class="total-row"><td colspan="4">收入合計</td><td class="num">58,991</td></tr>
+  </table>
+  <h3>（B）估計成本</h3>
+  <table>
+    <tr><th>成本項目</th><th>說明</th><th class="num">金額</th></tr>
+    <tr class="cat-row"><td colspan="3">▎藥品與耗材</td></tr>
+    <tr><td>抗生素藥費</td><td>IV Ceftriaxone 或 24hr cIF Amp/Sulbactam × 7 天 + 口服</td><td class="num">6,300</td></tr>
+    <tr><td>口服藥物</td><td>退燒/化痰/支氣管擴張劑</td><td class="num">600</td></tr>
+    <tr><td>檢驗耗材</td><td>POCT、抽血管、痰培養、血培養套組</td><td class="num">1,800</td></tr>
+    <tr><td>注射耗材/特材</td><td>留置針、輸液套、NS、延長管</td><td class="num">900</td></tr>
+    <tr><td>噴霧治療耗材</td><td>噴霧器、藥液杯、氧氣鼻導管</td><td class="num">800</td></tr>
+    <tr class="cat-row"><td colspan="3">▎人事成本</td></tr>
+    <tr><td>醫師人事成本</td><td>收案訪視 + 通訊診療（約 3–4 次）</td><td class="num">5,000</td></tr>
+    <tr><td>護理師人事成本</td><td>每日訪視 × 9 天（含抽痰、噴霧治療）</td><td class="num">14,400</td></tr>
+    <tr><td>呼吸治療師人事成本</td><td>1 次訪視</td><td class="num">800</td></tr>
+    <tr><td>藥師訪視人事成本</td><td>1 次訪視</td><td class="num">800</td></tr>
+    <tr><td>交通費用</td><td>護理師 9 趟 + 其他人員</td><td class="num">2,000</td></tr>
+    <tr class="cat-row"><td colspan="3">▎中華電信平台</td></tr>
+    <tr><td>SynDr. 平台月租攤提</td><td>6,000/月 × 12 ÷ 50 案</td><td class="num">1,440</td></tr>
+    <tr><td>HIS 串接建置攤提（首年）</td><td>100,000 ÷ 50 案</td><td class="num">2,000</td></tr>
+    <tr><td>RPM 平台費</td><td>300/人/月 × 9/30 天</td><td class="num">90</td></tr>
+    <tr><td>設備消毒/包裝</td><td>每案</td><td class="num">50</td></tr>
+    <tr class="cat-row"><td colspan="3">▎行政管理</td></tr>
+    <tr><td>行政管理/VPN維護</td><td>個案管理、資料登打、協調聯繫</td><td class="num">1,800</td></tr>
+    <tr class="total-row"><td colspan="2">成本合計</td><td class="num">38,780</td></tr>
+  </table>
+  <table><tr class="surplus-row positive"><td>結餘</td><td class="num">＋20,211（盈餘率 34.3%）</td></tr></table>
+</div>
+
+<div class="summary-grid">
+  <div class="summary-card"><div class="disease">🔬 UTI 7天</div><div class="amount green">＋9,946</div><div class="label">收入 38,156 ｜ 成本 28,210 ｜ 26.1%</div></div>
+  <div class="summary-card"><div class="disease">🩹 Cellulitis 6天</div><div class="amount green">＋8,350</div><div class="label">收入 35,500 ｜ 成本 27,150 ｜ 23.5%</div></div>
+  <div class="summary-card"><div class="disease">🫁 Pneumonia 9天</div><div class="amount green">＋20,211</div><div class="label">收入 58,991 ｜ 成本 38,780 ｜ 34.3%</div></div>
+</div>
+</div>
+
+<!-- ======================== TAB 2: 機構 ======================== -->
+<div class="tab-panel" id="tab-inst">
+<div class="assumptions">
+  <strong>機構住民假設（模式 B）：</strong>方案 A（院內自有 IoT 設備）、目標天數完治、0 次緊急訪視、1 點 = 1 元。<br>
+  <strong>機構折扣規則：</strong>每日醫療費使用機構代碼（約為在宅之 75%）、每日護理費使用機構代碼（約為在宅之 80%）、藥事照護費 880 點（在宅 1,100）、呼吸治療師 840 點（在宅 1,050）。交通費因機構集中而略低。
+</div>
+
+<!-- UTI inst -->
+<div class="section">
+  <h2>🔬 尿路感染 — 機構 7 天</h2>
+  <h3>（A）健保收入</h3>
+  <table>
+    <tr><th>收入項目</th><th>代碼</th><th class="num">點數</th><th class="num">數量</th><th class="num">小計</th></tr>
+    <tr><td>每日醫療費（機構）</td><td>P8407C</td><td class="num">2,050</td><td class="num">7</td><td class="num">14,350</td></tr>
+    <tr><td>每日護理費（機構）</td><td>P8417C</td><td class="num">1,404</td><td class="num">7</td><td class="num">9,828</td></tr>
+    <tr><td>醫師收案評估費</td><td>P8421C</td><td class="num">2,640</td><td class="num">1</td><td class="num">2,640</td></tr>
+    <tr><td>藥事照護費（機構）</td><td>P8423C</td><td class="num">880</td><td class="num">1</td><td class="num">880</td></tr>
+    <tr><td>遠端監測費</td><td>P8435C</td><td class="num">400</td><td class="num">7</td><td class="num">2,800</td></tr>
+    <tr><td>虛擬健保卡獎勵</td><td>—</td><td class="num">200</td><td class="num">1</td><td class="num">200</td></tr>
+    <tr class="total-row"><td colspan="4">收入合計</td><td class="num">30,698</td></tr>
+  </table>
+  <h3>（B）估計成本</h3>
+  <table>
+    <tr><th>成本項目</th><th>說明</th><th class="num">金額</th></tr>
+    <tr class="cat-row"><td colspan="3">▎藥品與耗材</td></tr>
+    <tr><td>抗生素藥費</td><td>IV Ceftriaxone 2g QD × 7 天（含輸液套、NS）</td><td class="num">4,200</td></tr>
+    <tr><td>口服藥物</td><td>退燒/止痛/症狀治療</td><td class="num">350</td></tr>
+    <tr><td>檢驗耗材</td><td>POCT（CRP、U/A）、抽血管、針具</td><td class="num">1,200</td></tr>
+    <tr><td>注射耗材/特材</td><td>留置針、輸液套、紗布、消毒液</td><td class="num">700</td></tr>
+    <tr class="cat-row"><td colspan="3">▎人事成本</td></tr>
+    <tr><td>醫師人事成本</td><td>收案訪視 + 通訊診療（約 2–3 次）</td><td class="num">4,000</td></tr>
+    <tr><td>護理師人事成本</td><td>每日訪視 × 7 天</td><td class="num">10,500</td></tr>
+    <tr><td>藥師訪視人事成本</td><td>1 次訪視</td><td class="num">800</td></tr>
+    <tr><td>交通費用</td><td>機構集中，減少至約 5 趟</td><td class="num">1,000</td></tr>
+    <tr class="cat-row"><td colspan="3">▎中華電信平台</td></tr>
+    <tr><td>SynDr. 平台月租攤提</td><td>6,000/月 × 12 ÷ 50 案</td><td class="num">1,440</td></tr>
+    <tr><td>HIS 串接建置攤提（首年）</td><td>100,000 ÷ 50 案</td><td class="num">2,000</td></tr>
+    <tr><td>RPM 平台費</td><td>300/人/月 × 7/30 天</td><td class="num">70</td></tr>
+    <tr><td>設備消毒/包裝</td><td>每案</td><td class="num">50</td></tr>
+    <tr class="cat-row"><td colspan="3">▎行政管理</td></tr>
+    <tr><td>行政管理/VPN維護</td><td>個案管理、資料登打、協調聯繫</td><td class="num">1,500</td></tr>
+    <tr class="total-row"><td colspan="2">成本合計</td><td class="num">27,810</td></tr>
+  </table>
+  <table><tr class="surplus-row positive"><td>結餘</td><td class="num">＋2,888（盈餘率 9.4%）</td></tr></table>
+</div>
+
+<!-- Cellulitis inst -->
+<div class="section">
+  <h2>🩹 蜂窩性組織炎 — 機構 6 天</h2>
+  <h3>（A）健保收入</h3>
+  <table>
+    <tr><th>收入項目</th><th>代碼</th><th class="num">點數</th><th class="num">數量</th><th class="num">小計</th></tr>
+    <tr><td>每日醫療費（機構）</td><td>P8412C</td><td class="num">2,329</td><td class="num">6</td><td class="num">13,974</td></tr>
+    <tr><td>每日護理費（機構）</td><td>P8417C</td><td class="num">1,404</td><td class="num">6</td><td class="num">8,424</td></tr>
+    <tr><td>醫師收案評估費</td><td>P8421C</td><td class="num">2,640</td><td class="num">1</td><td class="num">2,640</td></tr>
+    <tr><td>藥事照護費（機構）</td><td>P8423C</td><td class="num">880</td><td class="num">1</td><td class="num">880</td></tr>
+    <tr><td>遠端監測費</td><td>P8435C</td><td class="num">400</td><td class="num">6</td><td class="num">2,400</td></tr>
+    <tr><td>虛擬健保卡獎勵</td><td>—</td><td class="num">200</td><td class="num">1</td><td class="num">200</td></tr>
+    <tr class="total-row"><td colspan="4">收入合計</td><td class="num">28,518</td></tr>
+  </table>
+  <h3>（B）估計成本</h3>
+  <table>
+    <tr><th>成本項目</th><th>說明</th><th class="num">金額</th></tr>
+    <tr class="cat-row"><td colspan="3">▎藥品與耗材</td></tr>
+    <tr><td>抗生素藥費</td><td>IV Cefazolin / Oxacillin × 6 天</td><td class="num">3,600</td></tr>
+    <tr><td>口服藥物</td><td>退燒/止痛/step-down 抗生素</td><td class="num">400</td></tr>
+    <tr><td>傷口照護耗材</td><td>紗布、生理食鹽水、消毒液、敷料</td><td class="num">1,000</td></tr>
+    <tr><td>檢驗耗材</td><td>POCT（CRP）、抽血管、針具</td><td class="num">900</td></tr>
+    <tr><td>注射耗材/特材</td><td>留置針、輸液套</td><td class="num">600</td></tr>
+    <tr class="cat-row"><td colspan="3">▎人事成本</td></tr>
+    <tr><td>醫師人事成本</td><td>收案訪視 + 通訊診療（約 2 次）</td><td class="num">3,500</td></tr>
+    <tr><td>護理師人事成本</td><td>每日訪視 × 6 天（含傷口照護）</td><td class="num">10,200</td></tr>
+    <tr><td>藥師訪視人事成本</td><td>1 次訪視</td><td class="num">800</td></tr>
+    <tr><td>交通費用</td><td>機構集中</td><td class="num">900</td></tr>
+    <tr class="cat-row"><td colspan="3">▎中華電信平台</td></tr>
+    <tr><td>SynDr. 平台月租攤提</td><td>6,000/月 × 12 ÷ 50 案</td><td class="num">1,440</td></tr>
+    <tr><td>HIS 串接建置攤提（首年）</td><td>100,000 ÷ 50 案</td><td class="num">2,000</td></tr>
+    <tr><td>RPM 平台費</td><td>300/人/月 × 6/30 天</td><td class="num">60</td></tr>
+    <tr><td>設備消毒/包裝</td><td>每案</td><td class="num">50</td></tr>
+    <tr class="cat-row"><td colspan="3">▎行政管理</td></tr>
+    <tr><td>行政管理/VPN維護</td><td>個案管理、資料登打、協調聯繫</td><td class="num">1,400</td></tr>
+    <tr class="total-row"><td colspan="2">成本合計</td><td class="num">26,850</td></tr>
+  </table>
+  <table><tr class="surplus-row positive"><td>結餘</td><td class="num">＋1,668（盈餘率 5.8%）</td></tr></table>
+</div>
+
+<!-- Pneumonia inst -->
+<div class="section">
+  <h2>🫁 肺炎 — 機構 9 天</h2>
+  <h3>（A）健保收入</h3>
+  <table>
+    <tr><th>收入項目</th><th>代碼</th><th class="num">點數</th><th class="num">數量</th><th class="num">小計</th></tr>
+    <tr><td>每日醫療費（機構）</td><td>P8402C</td><td class="num">2,800</td><td class="num">9</td><td class="num">25,200</td></tr>
+    <tr><td>每日護理費（機構）</td><td>P8417C</td><td class="num">1,404</td><td class="num">9</td><td class="num">12,636</td></tr>
+    <tr><td>醫師收案評估費</td><td>P8421C</td><td class="num">2,640</td><td class="num">1</td><td class="num">2,640</td></tr>
+    <tr><td>藥事照護費（機構）</td><td>P8423C</td><td class="num">880</td><td class="num">1</td><td class="num">880</td></tr>
+    <tr><td>呼吸治療師訪視費（機構）</td><td>P8427C</td><td class="num">840</td><td class="num">1</td><td class="num">840</td></tr>
+    <tr><td>噴霧治療指導費</td><td>P8431C</td><td class="num">1,000</td><td class="num">1</td><td class="num">1,000</td></tr>
+    <tr><td>遠端監測費</td><td>P8435C</td><td class="num">400</td><td class="num">9</td><td class="num">3,600</td></tr>
+    <tr><td>虛擬健保卡獎勵</td><td>—</td><td class="num">200</td><td class="num">1</td><td class="num">200</td></tr>
+    <tr class="total-row"><td colspan="4">收入合計</td><td class="num">46,996</td></tr>
+  </table>
+  <h3>（B）估計成本</h3>
+  <table>
+    <tr><th>成本項目</th><th>說明</th><th class="num">金額</th></tr>
+    <tr class="cat-row"><td colspan="3">▎藥品與耗材</td></tr>
+    <tr><td>抗生素藥費</td><td>IV Ceftriaxone 或 24hr cIF Amp/Sulbactam × 7 天 + 口服</td><td class="num">6,300</td></tr>
+    <tr><td>口服藥物</td><td>退燒/化痰/支氣管擴張劑</td><td class="num">600</td></tr>
+    <tr><td>檢驗耗材</td><td>POCT、抽血管、痰培養、血培養套組</td><td class="num">1,800</td></tr>
+    <tr><td>注射耗材/特材</td><td>留置針、輸液套、NS、延長管</td><td class="num">900</td></tr>
+    <tr><td>噴霧治療耗材</td><td>噴霧器、藥液杯、氧氣鼻導管</td><td class="num">800</td></tr>
+    <tr class="cat-row"><td colspan="3">▎人事成本</td></tr>
+    <tr><td>醫師人事成本</td><td>收案訪視 + 通訊診療（約 3–4 次）</td><td class="num">5,000</td></tr>
+    <tr><td>護理師人事成本</td><td>每日訪視 × 9 天（含抽痰、噴霧治療）</td><td class="num">14,400</td></tr>
+    <tr><td>呼吸治療師人事成本</td><td>1 次訪視</td><td class="num">800</td></tr>
+    <tr><td>藥師訪視人事成本</td><td>1 次訪視</td><td class="num">800</td></tr>
+    <tr><td>交通費用</td><td>機構集中</td><td class="num">1,400</td></tr>
+    <tr class="cat-row"><td colspan="3">▎中華電信平台</td></tr>
+    <tr><td>SynDr. 平台月租攤提</td><td>6,000/月 × 12 ÷ 50 案</td><td class="num">1,440</td></tr>
+    <tr><td>HIS 串接建置攤提（首年）</td><td>100,000 ÷ 50 案</td><td class="num">2,000</td></tr>
+    <tr><td>RPM 平台費</td><td>300/人/月 × 9/30 天</td><td class="num">90</td></tr>
+    <tr><td>設備消毒/包裝</td><td>每案</td><td class="num">50</td></tr>
+    <tr class="cat-row"><td colspan="3">▎行政管理</td></tr>
+    <tr><td>行政管理/VPN維護</td><td>個案管理、資料登打、協調聯繫</td><td class="num">1,800</td></tr>
+    <tr class="total-row"><td colspan="2">成本合計</td><td class="num">38,180</td></tr>
+  </table>
+  <table><tr class="surplus-row positive"><td>結餘</td><td class="num">＋8,816（盈餘率 18.8%）</td></tr></table>
+</div>
+
+<div class="summary-grid">
+  <div class="summary-card"><div class="disease">🔬 UTI 7天</div><div class="amount green">＋2,888</div><div class="label">收入 30,698 ｜ 成本 27,810 ｜ 9.4%</div></div>
+  <div class="summary-card"><div class="disease">🩹 Cellulitis 6天</div><div class="amount green">＋1,668</div><div class="label">收入 28,518 ｜ 成本 26,850 ｜ 5.8%</div></div>
+  <div class="summary-card"><div class="disease">🫁 Pneumonia 9天</div><div class="amount green">＋8,816</div><div class="label">收入 46,996 ｜ 成本 38,180 ｜ 18.8%</div></div>
+</div>
+
+<div class="warn-box">
+  <strong>機構住民盈餘較低之原因：</strong>收入面每日醫療費約為在宅之 75%、護理費約為在宅之 80%，導致總收入下降約 20%；但成本面僅因交通費降低而減少約 300–600 元，藥品與人事成本基本不變。建議以機構住民案量搭配在宅個案，維持整體財務平衡。
+</div>
+</div>
+
+<!-- ======================== 底部：對照總表 ======================== -->
+<div style="background:var(--white);border-radius:10px;padding:24px 28px;margin-bottom:22px;border:1px solid var(--border);">
+  <h2 style="font-size:18px;color:var(--blue-dark);border-left:4px solid var(--blue-light);padding-left:12px;margin-bottom:14px;font-weight:700;">在宅 vs 機構 — 完整對照表</h2>
+  <p style="font-size:13px;color:var(--gray-light);">此表不受 Tab 切換影響，始終顯示。</p>
+  <table>
+    <tr>
+      <th rowspan="2">項目</th>
+      <th class="num" colspan="2">尿路感染 7天</th>
+      <th class="num" colspan="2">蜂窩性組織炎 6天</th>
+      <th class="num" colspan="2">肺炎 9天</th>
+    </tr>
+    <tr><th class="num">在宅</th><th class="num">機構</th><th class="num">在宅</th><th class="num">機構</th><th class="num">在宅</th><th class="num">機構</th></tr>
+    <tr><td>每日醫療費（點/天）</td><td class="num">2,733</td><td class="num">2,050</td><td class="num">3,105</td><td class="num">2,329</td><td class="num">3,734</td><td class="num">2,800</td></tr>
+    <tr><td>每日護理費（點/天）</td><td class="num">1,755</td><td class="num">1,404</td><td class="num">1,755</td><td class="num">1,404</td><td class="num">1,755</td><td class="num">1,404</td></tr>
+    <tr><td>藥事照護費（點/次）</td><td class="num">1,100</td><td class="num">880</td><td class="num">1,100</td><td class="num">880</td><td class="num">1,100</td><td class="num">880</td></tr>
+    <tr><td>RT 訪視費（點/次）</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1,050</td><td class="num">840</td></tr>
+    <tr style="font-weight:600;"><td>健保總收入</td><td class="num">38,156</td><td class="num">30,698</td><td class="num">35,500</td><td class="num">28,518</td><td class="num">58,991</td><td class="num">46,996</td></tr>
+    <tr style="font-weight:600;"><td>估計總成本</td><td class="num">28,210</td><td class="num">27,810</td><td class="num">27,150</td><td class="num">26,850</td><td class="num">38,780</td><td class="num">38,180</td></tr>
+    <tr style="font-weight:700;font-size:14px;"><td style="color:var(--navy);">結餘</td><td class="num" style="color:var(--green);">＋9,946</td><td class="num" style="color:var(--green);">＋2,888</td><td class="num" style="color:var(--green);">＋8,350</td><td class="num" style="color:var(--green);">＋1,668</td><td class="num" style="color:var(--green);">＋20,211</td><td class="num" style="color:var(--green);">＋8,816</td></tr>
+    <tr><td>盈餘率</td><td class="num">26.1%</td><td class="num">9.4%</td><td class="num">23.5%</td><td class="num">5.8%</td><td class="num">34.3%</td><td class="num">18.8%</td></tr>
+  </table>
+</div>
+
+<!-- ======================== 回饋獎勵金 ======================== -->
+<div style="background:var(--white);border-radius:10px;padding:24px 28px;margin-bottom:22px;border:1px solid var(--border);">
+  <h2 style="font-size:18px;color:var(--blue-dark);border-left:4px solid var(--blue-light);padding-left:12px;margin-bottom:14px;font-weight:700;">回饋獎勵金試算與排除條件</h2>
+
+  <h3 style="font-size:15px;color:var(--blue-mid);margin:14px 0 8px;font-weight:600;">計算公式</h3>
+  <div class="note-box">
+    每件基本點數 ＝（每日醫療費 ＋ 每日護理費）× 疾病目標天數<br>
+    實際申報點數 ＝（每日醫療費 ＋ 每日護理費）× 實際照護天數 ＋ 緊急訪視費<br>
+    <strong>回饋獎勵金 ＝（每件基本點數 − 實際申報點數）× 80%</strong>（僅當基本點數 &gt; 實際申報點數時）
+  </div>
+
+  <h3 style="font-size:15px;color:var(--blue-mid);margin:14px 0 8px;font-weight:600;">試算範例（提前 1 天結案 + 1 次醫師緊急訪視）</h3>
+  <table>
+    <tr><th>疾病別</th><th>照護族群</th><th class="num">每件基本點數</th><th class="num">實際申報點數</th><th class="num">回饋獎勵金（80%）</th></tr>
+    <tr><td rowspan="2">肺炎（目標 9 天）</td><td>在宅個案</td><td class="num">49,401</td><td class="num">47,018</td><td class="num">1,906</td></tr>
+    <tr><td>機構住民</td><td class="num">37,836</td><td class="num">36,738</td><td class="num">878</td></tr>
+    <tr><td rowspan="2">尿路感染（目標 7 天）</td><td>在宅個案</td><td class="num">31,416</td><td class="num">30,034</td><td class="num">1,106</td></tr>
+    <tr><td>機構住民</td><td class="num">24,178</td><td class="num">23,830</td><td class="num">278</td></tr>
+    <tr><td rowspan="2">軟組織感染（目標 6 天）</td><td>在宅個案</td><td class="num">29,160</td><td class="num">27,406</td><td class="num">1,403</td></tr>
+    <tr><td>機構住民</td><td class="num">22,398</td><td class="num">21,771</td><td class="num">502</td></tr>
+  </table>
+
+  <h3 style="font-size:15px;color:var(--blue-mid);margin:14px 0 8px;font-weight:600;">回饋獎勵金排除條件</h3>
+  <div class="alert-box">
+    <strong>以下情形不予支付回饋獎勵金：</strong>
+    <ol style="padding-left:20px;margin-top:8px;">
+      <li style="margin-bottom:6px;"><strong>結案後 14 日內轉急診或轉住院者。</strong><br>
+        完成治療結案後，若病人於 14 天內因任何原因至急診就醫或住院，該案件之回饋獎勵金將不予支付。此規定旨在確保在宅照護品質，避免過早結案。</li>
+      <li style="margin-bottom:6px;"><strong>照護對象來源為急診個案（模式 C）。</strong><br>
+        所有經由急診收案之個案（即失能或因疾病特性致就醫不便，由急診評估後轉入在宅急症照護者），一律不適用回饋獎勵金。僅模式 A（居家個案）及模式 B（機構住民）之完治結案個案得申請獎勵金。</li>
+    </ol>
+  </div>
+  <p style="font-size:13px;color:var(--gray-light);">依據：健保署 113.05.24 健保醫字第 1130110065 號公告第九條第（一）項第 3 款。</p>
+</div>
+
+<div class="footer">
+  宏仁醫院急診與社區醫療部　｜　在宅急症照護試辦計畫 — 在宅 vs 機構收支對照 v2<br>
+  支付點數依據健保署 113 年 5 月 24 日健保醫字第 1130110065 號公告（含附件 1 支付標準表）<br>
+  方案 A（院內自有 IoT 設備）｜ 主治醫師：謝豪、關曉雯、李瑋恩
+</div>
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active')});
+  if(id==='home'){
+    document.querySelectorAll('.tab-btn')[0].classList.add('active');
+    document.getElementById('tab-home').classList.add('active');
+  }else{
+    document.querySelectorAll('.tab-btn')[1].classList.add('active');
+    document.getElementById('tab-inst').classList.add('active');
+  }
+}
+</script>
+</body>
+</html>
